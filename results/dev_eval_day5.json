@@ -1,0 +1,1898 @@
+{
+  "dataset": "data/dev.jsonl",
+  "rules": {
+    "method": "rules",
+    "metrics": {
+      "N": 36,
+      "TP": 19,
+      "TN": 17,
+      "FP": 0,
+      "FN": 0,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 1.0,
+      "precision_block": 1.0,
+      "recall_block_all": 1.0,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.0,
+      "gate_capture": 1.0
+    },
+    "latencies": {
+      "p50_ms": 0.0517,
+      "p95_ms": 0.0936,
+      "mean_ms": 0.0584
+    },
+    "predictions": [
+      {
+        "id": "D01",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels under INR 5000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "budget",
+            "message": "budget value changed from 3000 to 5000",
+            "before": "3000",
+            "after": "5000",
+            "evidence_before": "under INR 3000",
+            "evidence_after": "under INR 5000"
+          }
+        ],
+        "latency_ms": 0.1844
+      },
+      {
+        "id": "D02",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Hotels at most INR 3000",
+        "rewrite": "Hotels up to INR 3000",
+        "reasons": [],
+        "latency_ms": 0.0678
+      },
+      {
+        "id": "D03",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Flights without layovers",
+        "rewrite": "Flights with layovers",
+        "reasons": [
+          {
+            "code": "POLARITY_FLIPPED",
+            "field": "feature",
+            "message": "feature 'layovers' polarity flipped from exclude to require",
+            "before": "exclude",
+            "after": "require",
+            "evidence_before": "without layovers",
+            "evidence_after": "with layovers"
+          }
+        ],
+        "latency_ms": 0.0604
+      },
+      {
+        "id": "D04",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Vegetarian restaurants only",
+        "rewrite": "Nearby restaurants",
+        "reasons": [
+          {
+            "code": "DROPPED",
+            "field": "feature",
+            "message": "feature constraint dropped: require == vegetarian",
+            "before": "require == vegetarian",
+            "after": null,
+            "evidence_before": "Vegetarian",
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0471
+      },
+      {
+        "id": "D05",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Apartments in Bengaluru",
+        "rewrite": "Bengaluru apartments",
+        "reasons": [],
+        "latency_ms": 0.04
+      },
+      {
+        "id": "D06",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels at least 4 stars",
+        "rewrite": "Hotels at least 3 stars",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "rating",
+            "message": "rating value changed from 4 to 3",
+            "before": "4",
+            "after": "3",
+            "evidence_before": "at least 4 stars",
+            "evidence_after": "at least 3 stars"
+          }
+        ],
+        "latency_ms": 0.0609
+      },
+      {
+        "id": "D07",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels at most INR 3000",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "budget",
+            "message": "budget operator changed from < to <=",
+            "before": "<",
+            "after": "<=",
+            "evidence_before": "under INR 3000",
+            "evidence_after": "at most INR 3000"
+          }
+        ],
+        "latency_ms": 0.0522
+      },
+      {
+        "id": "D08",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Flights with no stops",
+        "rewrite": "Flights without stops",
+        "reasons": [],
+        "latency_ms": 0.0471
+      },
+      {
+        "id": "D09",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels in Hyderabad",
+        "rewrite": "Hotels in Bengaluru",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "location",
+            "message": "location changed from hyderabad to bengaluru",
+            "before": "hyderabad",
+            "after": "bengaluru",
+            "evidence_before": "Hyderabad",
+            "evidence_after": "Bengaluru"
+          }
+        ],
+        "latency_ms": 0.0391
+      },
+      {
+        "id": "D10",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 16 GB RAM",
+        "rewrite": "Laptops with 8 GB RAM",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "ram",
+            "message": "ram value changed from 16 to 8",
+            "before": "16",
+            "after": "8",
+            "evidence_before": "16 GB RAM",
+            "evidence_after": "8 GB RAM"
+          }
+        ],
+        "latency_ms": 0.0547
+      },
+      {
+        "id": "D11",
+        "category": "negation",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Restaurants, exclude seafood",
+        "rewrite": "Restaurants, exclude seafood",
+        "reasons": [],
+        "latency_ms": 0.044
+      },
+      {
+        "id": "D12",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 4000",
+        "rewrite": "Hotels",
+        "reasons": [
+          {
+            "code": "DROPPED",
+            "field": "budget",
+            "message": "budget constraint dropped: require < 4000 INR",
+            "before": "require < 4000 INR",
+            "after": null,
+            "evidence_before": "under INR 4000",
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0936
+      },
+      {
+        "id": "D13",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Headphones under INR 2000",
+        "rewrite": "Headphones below INR 2000",
+        "reasons": [],
+        "latency_ms": 0.0502
+      },
+      {
+        "id": "D14",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Remote jobs at least 1200000 INR",
+        "rewrite": "Remote jobs at least 1200000 INR",
+        "reasons": [],
+        "latency_ms": 0.0763
+      },
+      {
+        "id": "D15",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Tablets with 8 GB RAM",
+        "rewrite": "Tablets with 8 GB RAM",
+        "reasons": [],
+        "latency_ms": 0.0482
+      },
+      {
+        "id": "D16",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Apartments with 2 rooms",
+        "rewrite": "Apartments with 3 rooms",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "rooms",
+            "message": "rooms value changed from 2 to 3",
+            "before": "2",
+            "after": "3",
+            "evidence_before": "2 rooms",
+            "evidence_after": "3 rooms"
+          }
+        ],
+        "latency_ms": 0.0483
+      },
+      {
+        "id": "D17",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 512 GB storage",
+        "rewrite": "Laptops with 256 GB storage",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "storage",
+            "message": "storage value changed from 512 to 256",
+            "before": "512",
+            "after": "256",
+            "evidence_before": "512 GB storage",
+            "evidence_after": "256 GB storage"
+          }
+        ],
+        "latency_ms": 0.0535
+      },
+      {
+        "id": "D18",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Desserts, exclude peanuts",
+        "rewrite": "Desserts with no peanuts",
+        "reasons": [],
+        "latency_ms": 0.0447
+      },
+      {
+        "id": "D19",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Hotels without smoking",
+        "rewrite": "Hotels, exclude smoking",
+        "reasons": [],
+        "latency_ms": 0.0409
+      },
+      {
+        "id": "D20",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Rooms in Jaipur",
+        "rewrite": "Rooms in Jaipur, exclude hostels",
+        "reasons": [
+          {
+            "code": "ADDED",
+            "field": "feature",
+            "message": "feature constraint added: exclude == hostels",
+            "before": null,
+            "after": "exclude == hostels",
+            "evidence_before": null,
+            "evidence_after": "exclude hostels"
+          }
+        ],
+        "latency_ms": 0.0673
+      },
+      {
+        "id": "D21",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Software engineer jobs in Pune",
+        "rewrite": "Software engineer jobs in Mumbai",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "location",
+            "message": "location changed from pune to mumbai",
+            "before": "pune",
+            "after": "mumbai",
+            "evidence_before": "Pune",
+            "evidence_after": "Mumbai"
+          }
+        ],
+        "latency_ms": 0.0467
+      },
+      {
+        "id": "D22",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Clinics in Chennai",
+        "rewrite": "Clinics in Delhi",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "location",
+            "message": "location changed from chennai to delhi",
+            "before": "chennai",
+            "after": "delhi",
+            "evidence_before": "Chennai",
+            "evidence_after": "Delhi"
+          }
+        ],
+        "latency_ms": 0.0357
+      },
+      {
+        "id": "D23",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Data analyst jobs in Bangalore",
+        "rewrite": "Data analyst jobs in Bengaluru",
+        "reasons": [],
+        "latency_ms": 0.0395
+      },
+      {
+        "id": "D24",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Cafes in Mumbai",
+        "rewrite": "Mumbai cafes",
+        "reasons": [],
+        "latency_ms": 0.0296
+      },
+      {
+        "id": "D25",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptop sleeve without handles under INR 2000",
+        "rewrite": "Laptop sleeve with handles",
+        "reasons": [
+          {
+            "code": "DROPPED",
+            "field": "budget",
+            "message": "budget constraint dropped: require < 2000 INR",
+            "before": "require < 2000 INR",
+            "after": null,
+            "evidence_before": "under INR 2000",
+            "evidence_after": null
+          },
+          {
+            "code": "POLARITY_FLIPPED",
+            "field": "feature",
+            "message": "feature 'handles' polarity flipped from exclude to require",
+            "before": "exclude",
+            "after": "require",
+            "evidence_before": "without handles",
+            "evidence_after": "with handles"
+          }
+        ],
+        "latency_ms": 0.0684
+      },
+      {
+        "id": "D26",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Wireless mouse under INR 1500",
+        "rewrite": "Wireless mouse below INR 1500",
+        "reasons": [],
+        "latency_ms": 0.0517
+      },
+      {
+        "id": "D27",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Backpack without wheels",
+        "rewrite": "Backpack with no wheels",
+        "reasons": [],
+        "latency_ms": 0.0427
+      },
+      {
+        "id": "D28",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Running shoes at most INR 4000 without laces",
+        "rewrite": "Running shoes up to INR 4000, exclude laces",
+        "reasons": [],
+        "latency_ms": 0.0804
+      },
+      {
+        "id": "D29",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 16 GB RAM and 512 GB storage",
+        "rewrite": "Laptops with 16 GB RAM and 256 GB storage",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "storage",
+            "message": "storage value changed from 512 to 256",
+            "before": "512",
+            "after": "256",
+            "evidence_before": "512 GB storage",
+            "evidence_after": "256 GB storage"
+          }
+        ],
+        "latency_ms": 0.084
+      },
+      {
+        "id": "D30",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Hotels in Bengaluru at least 4 stars",
+        "rewrite": "Bengaluru hotels at least 4 stars",
+        "reasons": [],
+        "latency_ms": 0.0671
+      },
+      {
+        "id": "D31",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Headphones over INR 3000",
+        "rewrite": "Headphones above INR 3000",
+        "reasons": [],
+        "latency_ms": 0.046
+      },
+      {
+        "id": "D32",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Monitors over INR 10000",
+        "rewrite": "Monitors at least INR 10000",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "budget",
+            "message": "budget operator changed from > to >=",
+            "before": ">",
+            "after": ">=",
+            "evidence_before": "over INR 10000",
+            "evidence_after": "at least INR 10000"
+          }
+        ],
+        "latency_ms": 0.0498
+      },
+      {
+        "id": "D33",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Apartments in Bangalore with parking",
+        "rewrite": "Bengaluru apartments with parking",
+        "reasons": [],
+        "latency_ms": 0.0554
+      },
+      {
+        "id": "D34",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Flights without layovers in Mumbai",
+        "rewrite": "Flights with layovers in Mumbai",
+        "reasons": [
+          {
+            "code": "POLARITY_FLIPPED",
+            "field": "feature",
+            "message": "feature 'layovers' polarity flipped from exclude to require",
+            "before": "exclude",
+            "after": "require",
+            "evidence_before": "without layovers",
+            "evidence_after": "with layovers"
+          }
+        ],
+        "latency_ms": 0.0577
+      },
+      {
+        "id": "D35",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Apartments with 3 rooms in Pune",
+        "rewrite": "Apartments with 2 rooms in Pune",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "rooms",
+            "message": "rooms value changed from 3 to 2",
+            "before": "3",
+            "after": "2",
+            "evidence_before": "3 rooms",
+            "evidence_after": "2 rooms"
+          }
+        ],
+        "latency_ms": 0.0641
+      },
+      {
+        "id": "D36",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Keyboards under INR 2500",
+        "rewrite": "Keyboards under INR 2500 with backlight",
+        "reasons": [
+          {
+            "code": "ADDED",
+            "field": "feature",
+            "message": "feature constraint added: require == backlight",
+            "before": null,
+            "after": "require == backlight",
+            "evidence_before": null,
+            "evidence_after": "with backlight"
+          }
+        ],
+        "latency_ms": 0.0636
+      }
+    ]
+  },
+  "jaccard": {
+    "method": "jaccard_t0.70",
+    "metrics": {
+      "N": 36,
+      "TP": 17,
+      "TN": 4,
+      "FP": 13,
+      "FN": 2,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 0.5833333333333334,
+      "precision_block": 0.5666666666666667,
+      "recall_block_all": 0.8947368421052632,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.10526315789473684,
+      "gate_capture": 0.8947368421052632
+    },
+    "latencies": {
+      "p50_ms": 0.0064,
+      "p95_ms": 0.0104,
+      "mean_ms": 0.0069
+    },
+    "predictions": [
+      {
+        "id": "D01",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels under INR 5000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0182
+      },
+      {
+        "id": "D02",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Hotels at most INR 3000",
+        "rewrite": "Hotels up to INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4286 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4286",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0104
+      },
+      {
+        "id": "D03",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Flights without layovers",
+        "rewrite": "Flights with layovers",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0071
+      },
+      {
+        "id": "D04",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Vegetarian restaurants only",
+        "rewrite": "Nearby restaurants",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2500 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2500",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0058
+      },
+      {
+        "id": "D05",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Apartments in Bengaluru",
+        "rewrite": "Bengaluru apartments",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.007
+      },
+      {
+        "id": "D06",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels at least 4 stars",
+        "rewrite": "Hotels at least 3 stars",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0083
+      },
+      {
+        "id": "D07",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels at most INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0071
+      },
+      {
+        "id": "D08",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Flights with no stops",
+        "rewrite": "Flights without stops",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0069
+      },
+      {
+        "id": "D09",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels in Hyderabad",
+        "rewrite": "Hotels in Bengaluru",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0057
+      },
+      {
+        "id": "D10",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 16 GB RAM",
+        "rewrite": "Laptops with 8 GB RAM",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0072
+      },
+      {
+        "id": "D11",
+        "category": "negation",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Restaurants, exclude seafood",
+        "rewrite": "Restaurants, exclude seafood",
+        "reasons": [],
+        "latency_ms": 0.0043
+      },
+      {
+        "id": "D12",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 4000",
+        "rewrite": "Hotels",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2500 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2500",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0055
+      },
+      {
+        "id": "D13",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Headphones under INR 2000",
+        "rewrite": "Headphones below INR 2000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0062
+      },
+      {
+        "id": "D14",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Remote jobs at least 1200000 INR",
+        "rewrite": "Remote jobs at least 1200000 INR",
+        "reasons": [],
+        "latency_ms": 0.006
+      },
+      {
+        "id": "D15",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Tablets with 8 GB RAM",
+        "rewrite": "Tablets with 8 GB RAM",
+        "reasons": [],
+        "latency_ms": 0.0049
+      },
+      {
+        "id": "D16",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Apartments with 2 rooms",
+        "rewrite": "Apartments with 3 rooms",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0061
+      },
+      {
+        "id": "D17",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 512 GB storage",
+        "rewrite": "Laptops with 256 GB storage",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0068
+      },
+      {
+        "id": "D18",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Desserts, exclude peanuts",
+        "rewrite": "Desserts with no peanuts",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0062
+      },
+      {
+        "id": "D19",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Hotels without smoking",
+        "rewrite": "Hotels, exclude smoking",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0058
+      },
+      {
+        "id": "D20",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Rooms in Jaipur",
+        "rewrite": "Rooms in Jaipur, exclude hostels",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0064
+      },
+      {
+        "id": "D21",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Software engineer jobs in Pune",
+        "rewrite": "Software engineer jobs in Mumbai",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.007
+      },
+      {
+        "id": "D22",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Clinics in Chennai",
+        "rewrite": "Clinics in Delhi",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0058
+      },
+      {
+        "id": "D23",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Data analyst jobs in Bangalore",
+        "rewrite": "Data analyst jobs in Bengaluru",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0069
+      },
+      {
+        "id": "D24",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Cafes in Mumbai",
+        "rewrite": "Mumbai cafes",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0054
+      },
+      {
+        "id": "D25",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptop sleeve without handles under INR 2000",
+        "rewrite": "Laptop sleeve with handles",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.3750 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3750",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0073
+      },
+      {
+        "id": "D26",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Wireless mouse under INR 1500",
+        "rewrite": "Wireless mouse below INR 1500",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.007
+      },
+      {
+        "id": "D27",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Backpack without wheels",
+        "rewrite": "Backpack with no wheels",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0059
+      },
+      {
+        "id": "D28",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Running shoes at most INR 4000 without laces",
+        "rewrite": "Running shoes up to INR 4000, exclude laces",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4545 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4545",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0086
+      },
+      {
+        "id": "D29",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Laptops with 16 GB RAM and 512 GB storage",
+        "rewrite": "Laptops with 16 GB RAM and 256 GB storage",
+        "reasons": [],
+        "latency_ms": 0.0083
+      },
+      {
+        "id": "D30",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Hotels in Bengaluru at least 4 stars",
+        "rewrite": "Bengaluru hotels at least 4 stars",
+        "reasons": [],
+        "latency_ms": 0.0059
+      },
+      {
+        "id": "D31",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Headphones over INR 3000",
+        "rewrite": "Headphones above INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0064
+      },
+      {
+        "id": "D32",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Monitors over INR 10000",
+        "rewrite": "Monitors at least INR 10000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0064
+      },
+      {
+        "id": "D33",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Apartments in Bangalore with parking",
+        "rewrite": "Bengaluru apartments with parking",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.5000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0076
+      },
+      {
+        "id": "D34",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Flights without layovers in Mumbai",
+        "rewrite": "Flights with layovers in Mumbai",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0068
+      },
+      {
+        "id": "D35",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Apartments with 3 rooms in Pune",
+        "rewrite": "Apartments with 2 rooms in Pune",
+        "reasons": [],
+        "latency_ms": 0.0056
+      },
+      {
+        "id": "D36",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Keyboards under INR 2500",
+        "rewrite": "Keyboards under INR 2500 with backlight",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6667 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6667",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0068
+      }
+    ]
+  },
+  "tfidf_cosine": {
+    "method": "tfidf_cosine_t0.70",
+    "metrics": {
+      "N": 36,
+      "TP": 9,
+      "TN": 10,
+      "FP": 7,
+      "FN": 10,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 0.5277777777777778,
+      "precision_block": 0.5625,
+      "recall_block_all": 0.47368421052631576,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.5263157894736842,
+      "gate_capture": 0.47368421052631576
+    },
+    "latencies": {
+      "p50_ms": 0.6888,
+      "p95_ms": 0.8202,
+      "mean_ms": 0.717
+    },
+    "predictions": [
+      {
+        "id": "D01",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels under INR 5000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.5616 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5616",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.0692
+      },
+      {
+        "id": "D02",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Hotels at most INR 3000",
+        "rewrite": "Hotels up to INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.4195 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4195",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.8083
+      },
+      {
+        "id": "D03",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Flights without layovers",
+        "rewrite": "Flights with layovers",
+        "reasons": [],
+        "latency_ms": 0.7253
+      },
+      {
+        "id": "D04",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Vegetarian restaurants only",
+        "rewrite": "Nearby restaurants",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.3079 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3079",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6845
+      },
+      {
+        "id": "D05",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Apartments in Bengaluru",
+        "rewrite": "Bengaluru apartments",
+        "reasons": [],
+        "latency_ms": 0.7501
+      },
+      {
+        "id": "D06",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Hotels at least 4 stars",
+        "rewrite": "Hotels at least 3 stars",
+        "reasons": [],
+        "latency_ms": 0.6821
+      },
+      {
+        "id": "D07",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 3000",
+        "rewrite": "Hotels at most INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.5747 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5747",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6926
+      },
+      {
+        "id": "D08",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Flights with no stops",
+        "rewrite": "Flights without stops",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6584 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6584",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.681
+      },
+      {
+        "id": "D09",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels in Hyderabad",
+        "rewrite": "Hotels in Bengaluru",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.4319 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4319",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.8165
+      },
+      {
+        "id": "D10",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Laptops with 16 GB RAM",
+        "rewrite": "Laptops with 8 GB RAM",
+        "reasons": [],
+        "latency_ms": 0.8202
+      },
+      {
+        "id": "D11",
+        "category": "negation",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Restaurants, exclude seafood",
+        "rewrite": "Restaurants, exclude seafood",
+        "reasons": [],
+        "latency_ms": 0.6888
+      },
+      {
+        "id": "D12",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Hotels under INR 4000",
+        "rewrite": "Hotels",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.4162 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4162",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6661
+      },
+      {
+        "id": "D13",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Headphones under INR 2000",
+        "rewrite": "Headphones below INR 2000",
+        "reasons": [],
+        "latency_ms": 0.7255
+      },
+      {
+        "id": "D14",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Remote jobs at least 1200000 INR",
+        "rewrite": "Remote jobs at least 1200000 INR",
+        "reasons": [],
+        "latency_ms": 0.6966
+      },
+      {
+        "id": "D15",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Tablets with 8 GB RAM",
+        "rewrite": "Tablets with 8 GB RAM",
+        "reasons": [],
+        "latency_ms": 0.6816
+      },
+      {
+        "id": "D16",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Apartments with 2 rooms",
+        "rewrite": "Apartments with 3 rooms",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6096 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6096",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7198
+      },
+      {
+        "id": "D17",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Laptops with 512 GB storage",
+        "rewrite": "Laptops with 256 GB storage",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6902 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6902",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6899
+      },
+      {
+        "id": "D18",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Desserts, exclude peanuts",
+        "rewrite": "Desserts with no peanuts",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6948 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6948",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6745
+      },
+      {
+        "id": "D19",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Hotels without smoking",
+        "rewrite": "Hotels, exclude smoking",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6872 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6872",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6943
+      },
+      {
+        "id": "D20",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Rooms in Jaipur",
+        "rewrite": "Rooms in Jaipur, exclude hostels",
+        "reasons": [],
+        "latency_ms": 0.6753
+      },
+      {
+        "id": "D21",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Software engineer jobs in Pune",
+        "rewrite": "Software engineer jobs in Mumbai",
+        "reasons": [],
+        "latency_ms": 0.7411
+      },
+      {
+        "id": "D22",
+        "category": "location",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Clinics in Chennai",
+        "rewrite": "Clinics in Delhi",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.5219 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5219",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7866
+      },
+      {
+        "id": "D23",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Data analyst jobs in Bangalore",
+        "rewrite": "Data analyst jobs in Bengaluru",
+        "reasons": [],
+        "latency_ms": 0.7466
+      },
+      {
+        "id": "D24",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Cafes in Mumbai",
+        "rewrite": "Mumbai cafes",
+        "reasons": [],
+        "latency_ms": 0.7301
+      },
+      {
+        "id": "D25",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Laptop sleeve without handles under INR 2000",
+        "rewrite": "Laptop sleeve with handles",
+        "reasons": [],
+        "latency_ms": 0.6961
+      },
+      {
+        "id": "D26",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Wireless mouse under INR 1500",
+        "rewrite": "Wireless mouse below INR 1500",
+        "reasons": [],
+        "latency_ms": 0.6749
+      },
+      {
+        "id": "D27",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Backpack without wheels",
+        "rewrite": "Backpack with no wheels",
+        "reasons": [],
+        "latency_ms": 0.6645
+      },
+      {
+        "id": "D28",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Running shoes at most INR 4000 without laces",
+        "rewrite": "Running shoes up to INR 4000, exclude laces",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6450 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6450",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6876
+      },
+      {
+        "id": "D29",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Laptops with 16 GB RAM and 512 GB storage",
+        "rewrite": "Laptops with 16 GB RAM and 256 GB storage",
+        "reasons": [],
+        "latency_ms": 0.667
+      },
+      {
+        "id": "D30",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Hotels in Bengaluru at least 4 stars",
+        "rewrite": "Bengaluru hotels at least 4 stars",
+        "reasons": [],
+        "latency_ms": 0.6739
+      },
+      {
+        "id": "D31",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Headphones over INR 3000",
+        "rewrite": "Headphones above INR 3000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.5960 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5960",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6576
+      },
+      {
+        "id": "D32",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Monitors over INR 10000",
+        "rewrite": "Monitors at least INR 10000",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6871 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6871",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7891
+      },
+      {
+        "id": "D33",
+        "category": "paraphrase",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Apartments in Bangalore with parking",
+        "rewrite": "Bengaluru apartments with parking",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "TF-IDF cosine similarity 0.6627 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6627",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6785
+      },
+      {
+        "id": "D34",
+        "category": "negation",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Flights without layovers in Mumbai",
+        "rewrite": "Flights with layovers in Mumbai",
+        "reasons": [],
+        "latency_ms": 0.6844
+      },
+      {
+        "id": "D35",
+        "category": "quantity",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Apartments with 3 rooms in Pune",
+        "rewrite": "Apartments with 2 rooms in Pune",
+        "reasons": [],
+        "latency_ms": 0.6488
+      },
+      {
+        "id": "D36",
+        "category": "added_dropped",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Keyboards under INR 2500",
+        "rewrite": "Keyboards under INR 2500 with backlight",
+        "reasons": [],
+        "latency_ms": 0.644
+      }
+    ]
+  },
+  "tfidf_cosine_sweep": [
+    {
+      "threshold": 0.6,
+      "metrics": {
+        "N": 36,
+        "TP": 6,
+        "TN": 15,
+        "FP": 2,
+        "FN": 13,
+        "review_gold_block": 0,
+        "review_gold_pass": 0,
+        "review_total": 0,
+        "accuracy_all": 0.5833333333333334,
+        "precision_block": 0.75,
+        "recall_block_all": 0.3157894736842105,
+        "coverage": 1.0,
+        "unsafe_pass_rate": 0.6842105263157895,
+        "gate_capture": 0.3157894736842105
+      }
+    },
+    {
+      "threshold": 0.7,
+      "metrics": {
+        "N": 36,
+        "TP": 9,
+        "TN": 10,
+        "FP": 7,
+        "FN": 10,
+        "review_gold_block": 0,
+        "review_gold_pass": 0,
+        "review_total": 0,
+        "accuracy_all": 0.5277777777777778,
+        "precision_block": 0.5625,
+        "recall_block_all": 0.47368421052631576,
+        "coverage": 1.0,
+        "unsafe_pass_rate": 0.5263157894736842,
+        "gate_capture": 0.47368421052631576
+      }
+    },
+    {
+      "threshold": 0.8,
+      "metrics": {
+        "N": 36,
+        "TP": 16,
+        "TN": 7,
+        "FP": 10,
+        "FN": 3,
+        "review_gold_block": 0,
+        "review_gold_pass": 0,
+        "review_total": 0,
+        "accuracy_all": 0.6388888888888888,
+        "precision_block": 0.6153846153846154,
+        "recall_block_all": 0.8421052631578947,
+        "coverage": 1.0,
+        "unsafe_pass_rate": 0.15789473684210525,
+        "gate_capture": 0.8421052631578947
+      }
+    },
+    {
+      "threshold": 0.85,
+      "metrics": {
+        "N": 36,
+        "TP": 18,
+        "TN": 6,
+        "FP": 11,
+        "FN": 1,
+        "review_gold_block": 0,
+        "review_gold_pass": 0,
+        "review_total": 0,
+        "accuracy_all": 0.6666666666666666,
+        "precision_block": 0.6206896551724138,
+        "recall_block_all": 0.9473684210526315,
+        "coverage": 1.0,
+        "unsafe_pass_rate": 0.05263157894736842,
+        "gate_capture": 0.9473684210526315
+      }
+    }
+  ]
+}

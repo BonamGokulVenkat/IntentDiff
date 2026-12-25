@@ -1,6 +1,9 @@
-"""Surface-similarity Jaccard baseline for IntentDiff."""
+"""Surface-similarity baselines (Jaccard and TF-IDF cosine) for IntentDiff."""
 
 import re
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 from intentdiff.schema import Decision, DecisionLabel, Reason, ReasonCode
 
@@ -59,3 +62,75 @@ def compare_jaccard(
         method=method,
         case_id=case_id,
     )
+
+
+class TfidfCosineBaseline:
+    """TF-IDF cosine similarity baseline preserving negation words and single-digit numbers."""
+
+    def __init__(self) -> None:
+        self._vectorizer = TfidfVectorizer(
+            lowercase=True,
+            token_pattern=r"(?u)\b[a-z0-9]+\b",
+            stop_words=None,
+        )
+        self._is_fitted = False
+
+    def fit(self, texts: list[str]) -> "TfidfCosineBaseline":
+        """Fit TF-IDF vocabulary and IDF weights on the reference corpus."""
+        if not texts or not any(isinstance(t, str) and t.strip() for t in texts):
+            raise ValueError("Reference corpus must contain at least one non-empty string.")
+        self._vectorizer.fit(texts)
+        self._is_fitted = True
+        return self
+
+    def similarity(self, original: str, rewrite: str) -> float:
+        """Compute TF-IDF cosine similarity between original and rewrite queries."""
+        if not self._is_fitted:
+            raise ValueError("TfidfCosineBaseline must be fitted before calling similarity.")
+        if (
+            not isinstance(original, str)
+            or not original.strip()
+            or not isinstance(rewrite, str)
+            or not rewrite.strip()
+        ):
+            raise ValueError("Input query must be a non-empty string.")
+        vecs = self._vectorizer.transform([original, rewrite])
+        return float(cosine_similarity(vecs[0], vecs[1])[0, 0])
+
+    def compare(
+        self,
+        original: str,
+        rewrite: str,
+        threshold: float = 0.70,
+        case_id: str | None = None,
+    ) -> Decision:
+        """Classify rewrite using TF-IDF cosine similarity threshold."""
+        score = self.similarity(original, rewrite)
+        method = f"tfidf_cosine_t{threshold:.2f}"
+        if score >= threshold:
+            return Decision(
+                decision=DecisionLabel.PASS,
+                reasons=[],
+                source_constraints=[],
+                rewrite_constraints=[],
+                uncertainties=[],
+                method=method,
+                case_id=case_id,
+            )
+        return Decision(
+            decision=DecisionLabel.BLOCK,
+            reasons=[
+                Reason(
+                    code=ReasonCode.VALUE_CHANGED,
+                    field="tfidf_cosine_similarity",
+                    message=f"TF-IDF cosine similarity {score:.4f} is below threshold {threshold:.2f}",
+                    before=f"{threshold:.2f}",
+                    after=f"{score:.4f}",
+                )
+            ],
+            source_constraints=[],
+            rewrite_constraints=[],
+            uncertainties=[],
+            method=method,
+            case_id=case_id,
+        )

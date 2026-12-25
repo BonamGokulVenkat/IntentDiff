@@ -24,3 +24,11 @@
 - Created `intentdiff/evaluate.py` with `compute_metrics`, `evaluate_dataset` (per-case `perf_counter` latency tracking), and CLI comparison runner (`python -m intentdiff.evaluate`).
 - Created `intentdiff/cli.py` for single-pair JSON inspection (`rules` or `jaccard`).
 - Added `tests/test_compare.py` and `tests/test_evaluate.py`.
+
+
+## 2026-12-25 (Day 5)
+
+- Expanded `data/dev.jsonl` from 24 to 36 binary pairs (`D25`–`D36`, balanced 6 `PASS` and 6 `BLOCK`; total 19 `BLOCK`, 17 `PASS`) adding e-commerce/shopping and multi-constraint pairs across numeric (`over`/`above`, `under`/`below`), negation/exclusion, location, quantity, and added/dropped constraints.
+- Added `TfidfCosineBaseline` to `intentdiff/baseline.py` using `TfidfVectorizer(lowercase=True, token_pattern=r"(?u)\b[a-z0-9]+\b", stop_words=None)` to preserve negation words and single-digit numbers, with `fit`, `similarity`, and `compare` (`method="tfidf_cosine_t{threshold:.2f}"`).
+- Updated `intentdiff/evaluate.py` to support `method="tfidf_cosine"` (fit strictly on dev corpus), print a 3-column comparison table (`Rules`, `Jaccard`, `TF-IDF`), and run a dev-only TF-IDF threshold sweep over `[0.60, 0.70, 0.80, 0.85]`. On `data/dev.jsonl` (`N=36`), Rules achieved `accuracy_all=1.000` (`unsafe_pass_rate=0.000`), Jaccard (`t=0.70`) achieved `0.583` (`unsafe_pass_rate=0.105`), and TF-IDF (`t=0.70`) achieved `0.528` (`unsafe_pass_rate=0.526`).
+- Updated `tests/test_dataset.py` (36-row validation) and `tests/test_evaluate.py` (`TfidfCosineBaseline` unit tests); all 29 unit tests pass (`python -m unittest discover -s tests -v`).

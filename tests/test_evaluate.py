@@ -1,8 +1,8 @@
-"""Unit tests for evaluation metrics and Jaccard baseline."""
+"""Unit tests for evaluation metrics and surface-similarity baselines."""
 
 import unittest
 
-from intentdiff.baseline import compare_jaccard, jaccard_similarity
+from intentdiff.baseline import TfidfCosineBaseline, compare_jaccard, jaccard_similarity
 from intentdiff.evaluate import compute_metrics
 from intentdiff.schema import DecisionLabel
 
@@ -69,6 +69,41 @@ class TestEvaluate(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             jaccard_similarity("", "Hotels")
+
+    def test_tfidf_cosine_baseline_behavior(self) -> None:
+        unfitted = TfidfCosineBaseline()
+        with self.assertRaises(ValueError):
+            unfitted.similarity("Hotels under INR 3000", "Hotels under INR 3000")
+
+        corpus = [
+            "Hotels in Bengaluru under INR 3000 with parking",
+            "Hotels in Bengaluru under INR 5000 with parking",
+            "Wireless mouse under INR 1500",
+        ]
+        model = TfidfCosineBaseline().fit(corpus)
+
+        # Identical query returns ~1.0
+        self.assertAlmostEqual(
+            model.similarity("Hotels in Bengaluru under INR 3000 with parking", "Hotels in Bengaluru under INR 3000 with parking"),
+            1.0,
+            places=5,
+        )
+
+        # Blank input raises ValueError
+        with self.assertRaises(ValueError):
+            model.similarity("   ", "Hotels in Bengaluru under INR 3000 with parking")
+        with self.assertRaises(ValueError):
+            model.similarity("Hotels in Bengaluru under INR 3000 with parking", "")
+
+        # Numeric-only change on a longer query still yields high cosine similarity -> unsafe PASS at t=0.70
+        orig = "Hotels in Bengaluru under INR 3000 with parking"
+        rewr = "Hotels in Bengaluru under INR 5000 with parking"
+        score = model.similarity(orig, rewr)
+        self.assertGreaterEqual(score, 0.70)
+        decision = model.compare(orig, rewr, threshold=0.70, case_id="T_NUM")
+        self.assertEqual(decision.decision, DecisionLabel.PASS)
+        self.assertEqual(decision.method, "tfidf_cosine_t0.70")
+        self.assertEqual(decision.case_id, "T_NUM")
 
 
 if __name__ == "__main__":

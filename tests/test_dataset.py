@@ -11,13 +11,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestDataset(unittest.TestCase):
-    def test_dev_dataset_valid_24_rows(self) -> None:
+    def test_dev_dataset_valid_36_rows(self) -> None:
         rows = load_dataset(REPO_ROOT / "data" / "dev.jsonl", allowed_gold={"PASS", "BLOCK"})
-        self.assertEqual(len(rows), 24)
+        self.assertEqual(len(rows), 36)
         ids = [r["id"] for r in rows]
-        self.assertEqual(len(set(ids)), 24)
+        self.assertEqual(len(set(ids)), 36)
         summary = summarize_dataset(rows)
-        self.assertEqual(summary["total"], 24)
+        self.assertEqual(summary["total"], 36)
 
     def test_review_dataset_valid_at_least_3_rows(self) -> None:
         rows = load_dataset(REPO_ROOT / "data" / "review.jsonl", allowed_gold={"REVIEW"})
