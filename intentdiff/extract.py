@@ -73,9 +73,12 @@ _OP_PATTERN = r"at\s+most|up\s+to|at\s+least|under|below|over|above"
 _NUM_PATTERN = r"\d+(?:,\d{3})*(?:\.\d+)?"
 
 _INR_RE = re.compile(
-    rf"\b(?:(?P<op>{_OP_PATTERN})\s+)?(?:INR\s+(?P<num1>{_NUM_PATTERN})|(?P<num2>{_NUM_PATTERN})\s+INR)\b",
+    rf"(?<!\w)(?:(?P<op>{_OP_PATTERN})(?:\s+|(?=₹)))?"
+    rf"(?:(?:INR\s+|₹\s*)(?P<num1>{_NUM_PATTERN})(?![,.]\d)|(?P<num2>{_NUM_PATTERN})\s+INR)\b",
     re.IGNORECASE,
 )
+
+_SLEEVE_RE = re.compile(r"\blaptop[\s-]+sleeves?\b", re.IGNORECASE)
 
 _RATING_RE = re.compile(
     rf"\b(?:(?P<op>{_OP_PATTERN})\s+)?(?P<num>{_NUM_PATTERN})\s+stars?\b",
@@ -281,6 +284,14 @@ def extract(query: str) -> ExtractionResult:
             ),
             span,
         )
+
+    # Keep sleeve identity even when the rewrite drops every filter.
+    for m in _SLEEVE_RE.finditer(query):
+        if not _overlaps(m.span(), consumed):
+            add_constraint(
+                Constraint("category", "==", "laptop_sleeve", None, "require", m.group()),
+                m.span(),
+            )
 
     # 5a. Exclusions
     for m in _EXCLUDE_RE.finditer(query):

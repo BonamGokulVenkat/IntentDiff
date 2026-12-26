@@ -1,4 +1,4 @@
-"""Surface-similarity baselines (Jaccard and TF-IDF cosine) for IntentDiff."""
+"""Independent similarity baselines for IntentDiff."""
 
 import re
 
@@ -64,8 +64,82 @@ def compare_jaccard(
     )
 
 
-class TfidfCosineBaseline:
+class _CosineBaseline:
+    name: str
+
+    def similarity(self, original: str, rewrite: str) -> float:
+        raise NotImplementedError
+
+    def compare(
+        self,
+        original: str,
+        rewrite: str,
+        threshold: float = 0.70,
+        case_id: str | None = None,
+    ) -> Decision:
+        """Classify rewrite using cosine similarity threshold."""
+        return self.classify(self.similarity(original, rewrite), threshold, case_id)
+
+    def classify(self, score: float, threshold: float, case_id: str | None) -> Decision:
+        method = f"{self.name}_t{threshold:.2f}"
+        if score >= threshold:
+            return Decision(
+                decision=DecisionLabel.PASS,
+                reasons=[],
+                source_constraints=[],
+                rewrite_constraints=[],
+                uncertainties=[],
+                method=method,
+                case_id=case_id,
+            )
+        return Decision(
+            decision=DecisionLabel.BLOCK,
+            reasons=[
+                Reason(
+                    code=ReasonCode.VALUE_CHANGED,
+                    field=f"{self.name}_similarity",
+                    message=f"{self.name} similarity {score:.4f} is below threshold {threshold:.2f}",
+                    before=f"{threshold:.2f}",
+                    after=f"{score:.4f}",
+                )
+            ],
+            source_constraints=[],
+            rewrite_constraints=[],
+            uncertainties=[],
+            method=method,
+            case_id=case_id,
+        )
+
+
+class MiniLMBaseline(_CosineBaseline):
+    """Load one CPU encoder on demand, or accept an injected test encoder."""
+
+    name = "minilm"
+    model_id = "sentence-transformers/all-MiniLM-L6-v2"
+
+    def __init__(self, encoder=None) -> None:
+        self.encoder = encoder
+
+    def load(self) -> None:
+        if self.encoder is None:
+            try:
+                from sentence_transformers import SentenceTransformer
+            except ImportError as exc:
+                raise RuntimeError("Install requirements-minilm.txt to use MiniLM.") from exc
+            self.encoder = SentenceTransformer(self.model_id, device="cpu")
+
+    def similarity(self, original: str, rewrite: str) -> float:
+        if any(not isinstance(q, str) or not q.strip() for q in (original, rewrite)):
+            raise ValueError("Input query must be a non-empty string.")
+        self.load()
+        vectors = self.encoder.encode([original, rewrite], show_progress_bar=False)
+        return float(cosine_similarity(vectors[:1], vectors[1:])[0, 0])
+
+
+class TfidfCosineBaseline(_CosineBaseline):
     """TF-IDF cosine similarity baseline preserving negation words and single-digit numbers."""
+
+    name = "tfidf_cosine"
 
     def __init__(self) -> None:
         self._vectorizer = TfidfVectorizer(
@@ -96,41 +170,3 @@ class TfidfCosineBaseline:
             raise ValueError("Input query must be a non-empty string.")
         vecs = self._vectorizer.transform([original, rewrite])
         return float(cosine_similarity(vecs[0], vecs[1])[0, 0])
-
-    def compare(
-        self,
-        original: str,
-        rewrite: str,
-        threshold: float = 0.70,
-        case_id: str | None = None,
-    ) -> Decision:
-        """Classify rewrite using TF-IDF cosine similarity threshold."""
-        score = self.similarity(original, rewrite)
-        method = f"tfidf_cosine_t{threshold:.2f}"
-        if score >= threshold:
-            return Decision(
-                decision=DecisionLabel.PASS,
-                reasons=[],
-                source_constraints=[],
-                rewrite_constraints=[],
-                uncertainties=[],
-                method=method,
-                case_id=case_id,
-            )
-        return Decision(
-            decision=DecisionLabel.BLOCK,
-            reasons=[
-                Reason(
-                    code=ReasonCode.VALUE_CHANGED,
-                    field="tfidf_cosine_similarity",
-                    message=f"TF-IDF cosine similarity {score:.4f} is below threshold {threshold:.2f}",
-                    before=f"{threshold:.2f}",
-                    after=f"{score:.4f}",
-                )
-            ],
-            source_constraints=[],
-            rewrite_constraints=[],
-            uncertainties=[],
-            method=method,
-            case_id=case_id,
-        )

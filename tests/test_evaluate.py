@@ -1,13 +1,89 @@
 """Unit tests for evaluation metrics and surface-similarity baselines."""
 
 import unittest
+from unittest.mock import Mock, patch
+from contextlib import redirect_stdout
+from io import StringIO
 
-from intentdiff.baseline import TfidfCosineBaseline, compare_jaccard, jaccard_similarity
-from intentdiff.evaluate import compute_metrics
+from intentdiff.baseline import MiniLMBaseline, TfidfCosineBaseline, compare_jaccard, jaccard_similarity
+from intentdiff.evaluate import compute_metrics, evaluate_dataset, main
 from intentdiff.schema import DecisionLabel
 
 
 class TestEvaluate(unittest.TestCase):
+    def test_minilm_cosine_threshold_and_case(self):
+        encoder = Mock()
+        encoder.encode.return_value = [[3, 0], [3, 4]]
+        model = MiniLMBaseline(encoder)
+        self.assertAlmostEqual(model.similarity("a", "b"), 0.6)
+        self.assertEqual(model.compare("a", "b", 0.6).decision, DecisionLabel.PASS)
+        blocked = model.compare("a", "b", 0.61, case_id="example")
+        self.assertEqual(blocked.decision, DecisionLabel.BLOCK)
+        self.assertEqual(blocked.case_id, "example")
+        self.assertEqual(blocked.reasons[0].after, "0.6000")
+        with self.assertRaises(ValueError):
+            model.similarity(" ", "b")
+
+    def test_minilm_lazy_cpu_load_and_reuse(self):
+        with patch.dict("sys.modules", {"sentence_transformers": Mock()}) as modules:
+            factory = modules["sentence_transformers"].SentenceTransformer
+            factory.return_value.encode.return_value = [[0, 2], [1, 0]]
+            model = MiniLMBaseline()
+            factory.assert_not_called()
+            self.assertEqual(model.similarity("a", "b"), 0.0)
+            model.compare("a", "b")
+            factory.assert_called_once_with("sentence-transformers/all-MiniLM-L6-v2", device="cpu")
+
+    def test_missing_optional_package(self):
+        with patch.dict("sys.modules", {"sentence_transformers": None}):
+            with self.assertRaisesRegex(RuntimeError, "requirements-minilm"):
+                MiniLMBaseline().load()
+
+    def test_tfidf_fits_only_supplied_reference_text(self):
+        reference = [{"original": "red bag", "rewrite": "blue bag"}]
+        scoring = [{"id": "test", "category": "numeric", "gold": "BLOCK",
+                    "original": "unseen red", "rewrite": "unseen blue"}]
+        with self.assertRaisesRegex(ValueError, "fit_rows"):
+            evaluate_dataset(scoring, "tfidf_cosine")
+        model = TfidfCosineBaseline()
+        with patch("intentdiff.evaluate.TfidfCosineBaseline", return_value=model):
+            report = evaluate_dataset(scoring, "tfidf_cosine", fit_rows=reference)
+        self.assertEqual(set(model._vectorizer.vocabulary_), {"red", "blue", "bag"})
+        self.assertEqual([p["id"] for p in report["predictions"]], ["test"])
+
+    def test_separate_scoring_requires_development_path(self):
+        for extra in ([], ["--fit-data", "score.jsonl"]):
+            with (
+                patch("sys.argv", ["evaluate", "--data", "score.jsonl", *extra]),
+                patch("intentdiff.evaluate.load_dataset") as load,
+                patch("sys.stderr", StringIO()),
+                self.assertRaises(SystemExit) as error,
+            ):
+                main()
+            self.assertEqual(error.exception.code, 2)
+            load.assert_not_called()
+
+    def test_four_method_cli_with_fake_encoder(self):
+        dev = [{"original": "blue bag", "rewrite": "black bag"}]
+        scored = [{"id": "x", "category": "numeric", "gold": "BLOCK",
+                   "original": "under INR 10", "rewrite": "under INR 20"}]
+        encoder = Mock()
+        encoder.encode.return_value = [[1, 0], [0, 1]]
+        output = StringIO()
+        with (
+            patch("sys.argv", ["evaluate", "--data", "score.jsonl", "--fit-data", "dev.jsonl", "--minilm"]),
+            patch("intentdiff.evaluate.load_dataset", side_effect=[scored, dev]),
+            patch("intentdiff.evaluate.MiniLMBaseline", return_value=MiniLMBaseline(encoder)),
+            patch.object(TfidfCosineBaseline, "fit", autospec=True, side_effect=TfidfCosineBaseline.fit) as fit,
+            redirect_stdout(output),
+        ):
+            main()
+        self.assertEqual(fit.call_count, 1)
+        self.assertNotIn("sweep", output.getvalue().lower())
+        self.assertEqual(fit.call_args.args[1], ["blue bag", "black bag"])
+        encoder.encode.assert_called_once_with(["under INR 10", "under INR 20"], show_progress_bar=False)
+        self.assertIn("rules jaccard tfidf_cosine minilm", " ".join(output.getvalue().split()))
+
     def test_compute_metrics_toy_confusion_matrix_with_review(self) -> None:
         # 6 cases:
         # 0: BLOCK -> BLOCK (TP)

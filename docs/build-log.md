@@ -32,3 +32,17 @@
 - Added `TfidfCosineBaseline` to `intentdiff/baseline.py` using `TfidfVectorizer(lowercase=True, token_pattern=r"(?u)\b[a-z0-9]+\b", stop_words=None)` to preserve negation words and single-digit numbers, with `fit`, `similarity`, and `compare` (`method="tfidf_cosine_t{threshold:.2f}"`).
 - Updated `intentdiff/evaluate.py` to support `method="tfidf_cosine"` (fit strictly on dev corpus), print a 3-column comparison table (`Rules`, `Jaccard`, `TF-IDF`), and run a dev-only TF-IDF threshold sweep over `[0.60, 0.70, 0.80, 0.85]`. On `data/dev.jsonl` (`N=36`), Rules achieved `accuracy_all=1.000` (`unsafe_pass_rate=0.000`), Jaccard (`t=0.70`) achieved `0.583` (`unsafe_pass_rate=0.105`), and TF-IDF (`t=0.70`) achieved `0.528` (`unsafe_pass_rate=0.526`).
 - Updated `tests/test_dataset.py` (36-row validation) and `tests/test_evaluate.py` (`TfidfCosineBaseline` unit tests); all 29 unit tests pass (`python -m unittest discover -s tests -v`).
+
+## Day 6 ATOM log (draft)
+
+Added a synthetic sleeve preview, INR symbol parsing and 12 shopping pairs. The handles rewrite dropped the price cap and reversed an exclusion. One product left, two entered and one remained unknown. All 40 tests passed. Validation found 48 development pairs and four separate REVIEW examples.
+
+At 0.70 on the development set, rules got 48/48 correct, Jaccard 27/48, TF-IDF 26/48 and CPU MiniLM 26/48. MiniLM passed 21 of 26 rewrites labeled BLOCK, including the handles flip in D37. TF-IDF fitted and scored on the same development text. Pair latency includes inference and excludes model loading and TF-IDF fitting.
+
+[Saved development report](../results/dev_eval_day6.json)
+
+```bash
+./.venv/Scripts/python.exe -m intentdiff.evaluate --data data/dev.jsonl --fit-data data/dev.jsonl --threshold 0.70 --minilm --out results/dev_eval_day6.json
+```
+
+Run environment used Python 3.13.7, scikit-learn 1.10.0, sentence-transformers 6.3.0, torch 2.16.0 and transformers 5.27.1. Cached MiniLM revision was `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. An offline rerun reproduced all 192 decisions.

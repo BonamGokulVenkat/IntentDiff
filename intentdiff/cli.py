@@ -3,7 +3,8 @@
 import argparse
 import json
 
-from intentdiff.baseline import compare_jaccard
+from intentdiff.baseline import MiniLMBaseline, compare_jaccard
+from intentdiff.catalogue import preview
 from intentdiff.compare import compare
 
 
@@ -13,7 +14,7 @@ def main() -> None:
     parser.add_argument("--rewrite", required=True, help="Rewritten query.")
     parser.add_argument(
         "--method",
-        choices=("rules", "jaccard"),
+        choices=("rules", "jaccard", "minilm"),
         default="rules",
         help="Comparison method (default: rules).",
     )
@@ -21,16 +22,25 @@ def main() -> None:
         "--threshold",
         type=float,
         default=0.70,
-        help="Jaccard similarity threshold (default: 0.70).",
+        help="Similarity threshold (default: 0.70).",
     )
+    parser.add_argument("--catalogue", action="store_true", help="Preview synthetic laptop sleeves.")
     args = parser.parse_args()
 
     if args.method == "rules":
         decision = compare(args.original, args.rewrite)
+    elif args.method == "minilm":
+        try:
+            decision = MiniLMBaseline().compare(args.original, args.rewrite, threshold=args.threshold)
+        except (RuntimeError, OSError) as exc:
+            parser.error(str(exc))
     else:
         decision = compare_jaccard(args.original, args.rewrite, threshold=args.threshold)
 
-    print(json.dumps(decision.to_dict(), indent=2))
+    output = decision.to_dict()
+    if args.catalogue:
+        output["catalogue"] = preview(args.original, args.rewrite)
+    print(json.dumps(output, indent=2))
 
 
 if __name__ == "__main__":

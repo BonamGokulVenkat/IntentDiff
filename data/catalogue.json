@@ -1,0 +1,10 @@
+{
+  "description": "Synthetic laptop sleeves for the IntentDiff demo",
+  "products": [
+    {"id": "Slim", "category": "laptop_sleeve", "price_inr": 1499, "handles": false},
+    {"id": "Carry", "category": "laptop_sleeve", "price_inr": 1799, "handles": true},
+    {"id": "Edge", "category": "laptop_sleeve", "price_inr": 2000, "handles": false},
+    {"id": "Pro", "category": "laptop_sleeve", "price_inr": 2499, "handles": true},
+    {"id": "Sample", "category": "laptop_sleeve", "price_inr": 1599, "handles": null}
+  ]
+}
