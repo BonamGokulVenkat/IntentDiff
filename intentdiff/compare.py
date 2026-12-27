@@ -264,7 +264,13 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
             rew_num.setdefault((c.field, c.unit), []).append(c)
 
     for key in sorted(set(src_num) | set(rew_num)):
-        reasons.extend(_compare_numeric_group(key[0], src_num.get(key, []), rew_num.get(key, [])))
+        # Unparsed spans can explain missing bounds, but not a change to two clear bounds.
+        for reason in _compare_numeric_group(key[0], src_num.get(key, []), rew_num.get(key, [])):
+            if reason.code == ReasonCode.ADDED and key[0] in src.unresolved_fields:
+                continue
+            if reason.code == ReasonCode.DROPPED and key[0] in rew.unresolved_fields:
+                continue
+            reasons.append(reason)
 
     # 2. Location constraints
     src_loc = [c for c in src.constraints if not isinstance(c.value, Decimal) and c.field == "location"]

@@ -6,6 +6,9 @@ import re
 from intentdiff.schema import Constraint, ExtractionResult
 
 _OP_MAP = {
+    "less than": "<",
+    "no less than": ">=",
+    "not less than": ">=",
     "under": "<",
     "below": "<",
     "at most": "<=",
@@ -69,12 +72,46 @@ _BARE_DOMAIN_NOUNS = frozenset(
     }
 )
 
-_OP_PATTERN = r"at\s+most|up\s+to|at\s+least|under|below|over|above"
+_OP_PATTERN = "|".join(re.escape(op).replace(r"\ ", r"\s+") for op in _OP_MAP)
 _NUM_PATTERN = r"\d+(?:,\d{3})*(?:\.\d+)?"
 
 _INR_RE = re.compile(
     rf"(?<!\w)(?:(?P<op>{_OP_PATTERN})(?:\s+|(?=₹)))?"
     rf"(?:(?:INR\s+|₹\s*)(?P<num1>{_NUM_PATTERN})(?![,.]\d)|(?P<num2>{_NUM_PATTERN})\s+INR)\b",
+    re.IGNORECASE,
+)
+
+_UNSUPPORTED_NEGATION = re.compile(
+    r"\b(?:never|not|no|isn't|isn’t|cannot|can't|can’t)(?:\s+(?:any|ever|even))*\s+$",
+    re.IGNORECASE,
+)
+
+_HEIGHT_RE = re.compile(
+    r"\b(?P<label>height\b\s*(?:(?:of|is)\s+|:\s*)?)?"
+    rf"(?:(?P<op>{_OP_PATTERN})\s+)?(?P<num>\d+(?:\.\d+)?)\s*cm\b"
+    r"(?:\s+(?P<axis>tall|high|in\s+height)\b)?"
+    r"(?:\s+at\s+(?:the\s+)?(?P<suffix>most|least)\b(?!\s*(?:₹|INR\b|\d)))?",
+    re.IGNORECASE,
+)
+_OTHER_DIMENSION_RE = re.compile(
+    rf"\b(?:width|length|depth|thickness)\b\s*(?:of\s+|:\s*)?"
+    rf"(?:(?:{_OP_PATTERN})\s+)?{_NUM_PATTERN}\s*cm\b",
+    re.IGNORECASE,
+)
+_HEIGHT_HINT_RE = re.compile(
+    r"\b(?:height|tall|taller)\b|\d\s*(?:[a-z]+|['′])\s+high\b|"
+    r"\d\s*cm\b(?!\s+(?:in\s+)?(?:wide|long|deep|thick|width|length|depth|thickness)\b)",
+    re.IGNORECASE,
+)
+_UNCLEAR_HEIGHT_PREFIX = re.compile(
+    r"(?:\b(?:about|around|approx\.?|approximately|roughly|nearly|almost|not|than|between|"
+    r"max(?:imum)?|min(?:imum)?|never|to|or)|\d\s+and|[~<>≈≤≥–—-]|\d[,.])\s*$",
+    re.IGNORECASE,
+)
+_UNCLEAR_HEIGHT_SUFFIX = re.compile(
+    r"\s*(?:[+±]|or\b|and\s+(?:above|below|under|over)\b(?!\s+(?:₹|INR\b|\d))|to\s+\d|"
+    r"at\s+(?:the\s+)?(?:most|least)\b(?!\s*(?:₹|INR\b|\d))|"
+    r"max(?:imum)?\b|min(?:imum)?\b|wide\b)",
     re.IGNORECASE,
 )
 
@@ -194,6 +231,17 @@ def _detect_contradictions(constraints: list[Constraint]) -> list[str]:
     return contradictions
 
 
+def _clear_height(query: str, match: re.Match[str]) -> bool:
+    # A bare length has no axis. Never use one endpoint of a range as an exact height.
+    return (
+        bool(match["label"] or match["axis"])
+        and not (match["op"] and match["suffix"])
+        and not _UNSUPPORTED_NEGATION.search(query[:match.start()])
+        and not _UNCLEAR_HEIGHT_PREFIX.search(query[:match.start()])
+        and not _UNCLEAR_HEIGHT_SUFFIX.match(query[match.end():])
+    )
+
+
 def extract(query: str) -> ExtractionResult:
     """Extract structured hard constraints and unresolved spans from a query."""
     if not isinstance(query, str) or not query.strip():
@@ -202,6 +250,7 @@ def extract(query: str) -> ExtractionResult:
     normalized_query = " ".join(query.split())
     constraints: list[Constraint] = []
     consumed: list[tuple[int, int]] = []
+    unresolved_fields: set[str] = set()
 
     def add_constraint(c: Constraint, span: tuple[int, int]) -> None:
         c.validate(query)
@@ -212,6 +261,10 @@ def extract(query: str) -> ExtractionResult:
     for m in _INR_RE.finditer(query):
         span = m.span()
         if _overlaps(span, consumed):
+            continue
+        if m["op"] and _UNSUPPORTED_NEGATION.search(query[:m.start()]):
+            unresolved_fields.add("budget")
+            consumed.append(span)
             continue
         op = _normalize_op(m.group("op"))
         raw_num = m.group("num1") or m.group("num2")
@@ -226,6 +279,29 @@ def extract(query: str) -> ExtractionResult:
             ),
             span,
         )
+
+    # Consume explicit heights before broad feature rules such as "with <term>".
+    for m in _HEIGHT_RE.finditer(query):
+        if not _overlaps(m.span(), consumed) and _clear_height(query, m):
+            operator = f"at {m['suffix']}" if m["suffix"] else m["op"]
+            add_constraint(
+                Constraint(
+                    field="height",
+                    op=_normalize_op(operator),
+                    value=_to_decimal(m["num"]),
+                    unit="cm",
+                    polarity="require",
+                    evidence=m.group(),
+                ),
+                m.span(),
+            )
+
+    # A matching feature or price must not hide an unparsed height.
+    other_dimensions = [m.span() for m in _OTHER_DIMENSION_RE.finditer(query)]
+    for m in _HEIGHT_HINT_RE.finditer(query):
+        if not _overlaps(m.span(), consumed) and not _overlaps(m.span(), other_dimensions):
+            unresolved_fields.add("height")
+            consumed.append(m.span())
 
     # 2. Star ratings
     for m in _RATING_RE.finditer(query):
@@ -348,6 +424,8 @@ def extract(query: str) -> ExtractionResult:
 
     # Unresolved: a) subjective/ambiguous phrases
     unresolved: list[str] = []
+    for field in sorted(unresolved_fields):
+        unresolved.append(f"Unsupported or ambiguous {field}: {query}")
     seen_unresolved: set[str] = set()
     for m in _SUBJECTIVE_RE.finditer(query):
         phrase = m.group(0)
@@ -373,4 +451,5 @@ def extract(query: str) -> ExtractionResult:
         normalized_query=normalized_query,
         constraints=constraints,
         unresolved=unresolved,
+        unresolved_fields=sorted(unresolved_fields),
     )

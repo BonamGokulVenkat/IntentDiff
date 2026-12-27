@@ -46,3 +46,11 @@ At 0.70 on the development set, rules got 48/48 correct, Jaccard 27/48, TF-IDF 2
 ```
 
 Run environment used Python 3.13.7, scikit-learn 1.10.0, sentence-transformers 6.3.0, torch 2.16.0 and transformers 5.27.1. Cached MiniLM revision was `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. An offline rerun reproduced all 192 decisions.
+
+## Day 7 - Reviewed shopping pilot
+
+Local Ollama `llama3:latest` generated 30 rewrites from 15 shopping queries using two prompts. Review yielded 24 binary pairs (16 PASS, 8 BLOCK) and 6 REVIEW pairs. We preserved all raw responses.
+
+Fixed strict price comparisons and inclusive versus exclusive centimetre height bounds. Follow-up fixes covered unsupported height wording, negated prices, trailing qualifiers and independent dimensions. All 55 tests passed.
+
+Rules matched 15/24 proposed labels (62.5%) with 0/8 unsafe passes. Seven of the eight BLOCK cases were blocked and one went to REVIEW. These [reviewed pilot results](../results/pilot_eval_review_fixes.json) are development feedback. The final independent holdout remains pending.

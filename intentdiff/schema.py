@@ -1,6 +1,6 @@
 """Core data structures and validation for IntentDiff."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 from enum import Enum
 from typing import Any
@@ -96,6 +96,7 @@ class ExtractionResult:
     normalized_query: str
     constraints: list[Constraint]
     unresolved: list[str]
+    unresolved_fields: list[str] = field(default_factory=list)
 
 
 @dataclass
