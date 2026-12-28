@@ -3,7 +3,7 @@
 from collections import Counter
 from decimal import Decimal
 
-from intentdiff.extract import extract
+from intentdiff.extract import detect_contradictions, extract
 from intentdiff.schema import Constraint, Decision, DecisionLabel, Reason, ReasonCode
 
 
@@ -38,7 +38,28 @@ def _compare_numeric_group(
         else:
             unmatched_rew.append(c)
 
-    # Pair remaining items 1-to-1
+    # Compare lower bounds with lower bounds even when the rewrite reorders
+    # a range. Match the same direction first if one endpoint disappeared.
+    def direction(c: Constraint) -> str:
+        return c.op[0]
+
+    common = Counter(map(direction, unmatched_src)) & Counter(map(direction, unmatched_rew))
+
+    def ordered(items: list[Constraint]) -> list[Constraint]:
+        shared, rest = [], []
+        remaining = common.copy()
+        for item in sorted(items, key=lambda c: (direction(c), c.value)):
+            key = direction(item)
+            if remaining[key]:
+                shared.append(item)
+                remaining[key] -= 1
+            else:
+                rest.append(item)
+        return shared + rest
+
+    if len(unmatched_src) > 1 or len(unmatched_rew) > 1:
+        unmatched_src, unmatched_rew = ordered(unmatched_src), ordered(unmatched_rew)
+
     paired = min(len(unmatched_src), len(unmatched_rew))
     for i in range(paired):
         s = unmatched_src[i]
@@ -246,6 +267,14 @@ def _compare_key_group(
     return reasons
 
 
+def _unique(items: list[Constraint]) -> list[Constraint]:
+    """Compare repeated equivalent filters once, retaining the first source span."""
+    by_filter = {}
+    for c in items:
+        by_filter.setdefault((c.field, c.unit, c.op, c.value, c.polarity), c)
+    return list(by_filter.values())
+
+
 def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision:
     """Compare extracted constraints of original and rewrite queries."""
     src = extract(original)
@@ -253,17 +282,24 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
 
     reasons: list[Reason] = []
 
+    source = _unique(src.constraints)
+    rewritten = _unique(rew.constraints)
+
     # 1. Numeric fields grouped by (field, unit)
     src_num: dict[tuple[str, str | None], list[Constraint]] = {}
     rew_num: dict[tuple[str, str | None], list[Constraint]] = {}
-    for c in src.constraints:
+    for c in source:
         if isinstance(c.value, Decimal):
             src_num.setdefault((c.field, c.unit), []).append(c)
-    for c in rew.constraints:
+    for c in rewritten:
         if isinstance(c.value, Decimal):
             rew_num.setdefault((c.field, c.unit), []).append(c)
 
     for key in sorted(set(src_num) | set(rew_num)):
+        # The extractor already records conflicts in uncertainties. Avoid
+        # reporting a drop or change inferred from an inconsistent group.
+        if detect_contradictions(src_num.get(key, [])) or detect_contradictions(rew_num.get(key, [])):
+            continue
         # Unparsed spans can explain missing bounds, but not a change to two clear bounds.
         for reason in _compare_numeric_group(key[0], src_num.get(key, []), rew_num.get(key, [])):
             if reason.code == ReasonCode.ADDED and key[0] in src.unresolved_fields:
@@ -273,25 +309,43 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
             reasons.append(reason)
 
     # 2. Location constraints
-    src_loc = [c for c in src.constraints if not isinstance(c.value, Decimal) and c.field == "location"]
-    rew_loc = [c for c in rew.constraints if not isinstance(c.value, Decimal) and c.field == "location"]
+    src_loc = [c for c in source if not isinstance(c.value, Decimal) and c.field == "location"]
+    rew_loc = [c for c in rewritten if not isinstance(c.value, Decimal) and c.field == "location"]
     if src_loc or rew_loc:
         reasons.extend(_compare_location_group(src_loc, rew_loc))
 
     # 3. Features and other string fields grouped by comparison_key()
     src_str: dict[tuple[str, str | None, str], list[Constraint]] = {}
     rew_str: dict[tuple[str, str | None, str], list[Constraint]] = {}
-    for c in src.constraints:
+    for c in source:
         if not isinstance(c.value, Decimal) and c.field != "location":
             src_str.setdefault(c.comparison_key(), []).append(c)
-    for c in rew.constraints:
+    for c in rewritten:
         if not isinstance(c.value, Decimal) and c.field != "location":
             rew_str.setdefault(c.comparison_key(), []).append(c)
 
-    for key in sorted(set(src_str) | set(rew_str)):
-        reasons.extend(_compare_key_group(src_str.get(key, []), rew_str.get(key, [])))
-
     uncertainties = list(dict.fromkeys(src.unresolved + rew.unresolved))
+    for key in sorted(set(src_str) | set(rew_str)):
+        left, right = src_str.get(key, []), rew_str.get(key, [])
+        if detect_contradictions(left) or detect_contradictions(right):
+            continue
+        if key[0] == "feature" and (not left or not right):
+            # Ambiguous wording may account for an unmatched feature. A clear
+            # polarity flip on a matched key still takes precedence.
+            missing = rew if left else src
+            if "feature" in missing.unresolved_fields:
+                continue
+            other = rew_str if left else src_str
+            base = key[2].removeprefix("added ")
+            alternate = base if base != key[2] else "added " + base
+            candidates = other.get(("feature", None, alternate), [])
+            if (any(c.polarity == "exclude" for c in (left or right))
+                    and any(c.polarity == "exclude" for c in candidates)):
+                msg = f"Unclear exclusion scope for '{base}' versus 'added {base}'"
+                if msg not in uncertainties:
+                    uncertainties.append(msg)
+                continue
+        reasons.extend(_compare_key_group(left, right))
 
     # Strict gate precedence
     if reasons:

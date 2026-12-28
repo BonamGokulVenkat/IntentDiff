@@ -15,6 +15,14 @@ LLM-based query rewriters frequently introduce silent constraint regressions—s
 - **BLOCK**: One or more constraint regressions are detected (`VALUE_CHANGED`, `OP_CHANGED`, `POLARITY_FLIPPED`, `DROPPED`, or `ADDED`).
 - **REVIEW** applies when the rules find no definite change and either detect uncertainty or find no verifiable constraints on either side. A confirmed change takes precedence.
 
+## Release checks for shopping rewriters
+
+Compare each version's rewrite against the same original with `python -m intentdiff.cli --method rules`. Keep the JSON for each pair. The comparison CLI now returns **0 for PASS, 1 for BLOCK and 3 for REVIEW**. Require a successful command and a PASS decision on every required comparison for automatic approval. A BLOCK stops release. A REVIEW requires human assessment. Treat errors and missing results as failures. The benchmark command reports metrics and its exit status only indicates whether evaluation ran successfully. Similarity baselines are for comparison only.
+
+The rules recognize common exclusions, articles, multiword features, strict and inclusive limits and selected comparison symbols. They normalize Ah/mAh, kg/g, L/ml and explicit widths in m/cm/mm. Heights require explicit centimetres. Evidence retains the original wording. Duplicate filters compare once. Contradictory bounds or polarities require review unless an independent change is confirmed.
+
+The parser covers a bounded vocabulary. It flags common unsupported currencies, material terms, fractional amounts, ranges and ambiguous lists. It can still miss unfamiliar requirements or abstain on model numbers. The catalogue preview covers only the sleeve filters described below.
+
 ## Run locally in Git Bash
 
 From the repository root, use the existing Python 3.13 environment. For a fresh checkout, create it first with `py -3.13 -m venv .venv`.
@@ -37,7 +45,7 @@ python -m intentdiff.cli --catalogue \
   --rewrite 'Laptop sleeve with handles'
 ```
 
-The rules return **BLOCK**. The rewrite requires handles and drops the price cap. One sleeve leaves the confirmed matches and two enter, including a handled sleeve priced above the old cap. One product has unknown handle status. Keep `under INR 2000` on both sides to isolate the handles change.
+This example deliberately exits 1 with **BLOCK**. The rewrite requires handles and drops the price cap. Slim leaves the confirmed matches and Carry and Pro enter. One product has unknown handle status. For the passing version, use the same original with `--rewrite 'Laptop sleeves below INR 2000 with no handles'`. No products enter or leave.
 
 `data/catalogue.json` contains five fictional sleeves. The preview filters these records locally with no ranking, inventory lookup or production retrieval. It uses the same extractor as the rules and reports its own results independently of the decision.
 
@@ -71,6 +79,23 @@ python -m intentdiff.evaluate --data data/dev.jsonl --fit-data data/dev.jsonl --
 ```
 
 Only an explicit MiniLM run imports sentence-transformers and loads `sentence-transformers/all-MiniLM-L6-v2` on CPU. The first model download requires internet. The evaluator reuses the encoder across pairs without fine-tuning. The offline tests inject a fake encoder to verify cosine, thresholds, loading and CLI behavior. The [Day 6 development report](results/dev_eval_day6.json) includes a real CPU MiniLM run on 48 pairs. With the model cached, set `HF_HUB_OFFLINE=1` to skip network retries.
+
+## Day 8 development results
+
+| Rules | Correct | Unsafe passes | REVIEW | p50 / p95 per pair |
+|---|---:|---:|---:|---:|
+| [Development](results/dev_eval_day8_review.json) | 48/48 | 0/26 | 0/48 | 0.1342 / 0.2337 ms |
+| [Reviewed pilot](results/pilot_eval_day8_review.json) | 23/24 | 0/8 | 1/24 | 0.3786 / 1.2959 ms |
+
+The pilot informed changes to the rules. H03-v1 added a dollar range and received REVIEW against a proposed BLOCK. All four separate development REVIEW cases and six pilot REVIEW cases received REVIEW. These are development checks. The independent evaluation target remains 140 LLM-generated pairs.
+
+With the CPU model cached, rerun from Git Bash using fresh output paths to preserve saved reports.
+
+```bash
+export HF_HUB_OFFLINE=1 PYTHONIOENCODING=utf-8
+python -m intentdiff.evaluate --data data/dev.jsonl --fit-data data/dev.jsonl --threshold 0.70 --minilm --out results/dev_rerun.json
+python -m intentdiff.evaluate --data data/pilot.jsonl --fit-data data/dev.jsonl --threshold 0.70 --minilm --out results/pilot_rerun.json
+```
 
 ## Target Users
 

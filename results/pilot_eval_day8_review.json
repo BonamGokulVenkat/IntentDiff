@@ -1,0 +1,1648 @@
+{
+  "dataset": "data/pilot.jsonl",
+  "tfidf_fit_data": "data\\dev.jsonl",
+  "threshold": 0.7,
+  "latency_scope": "Per pair, including inference, excluding fitting and model loading",
+  "rules": {
+    "method": "rules",
+    "metrics": {
+      "N": 24,
+      "TP": 7,
+      "TN": 16,
+      "FP": 0,
+      "FN": 0,
+      "review_gold_block": 1,
+      "review_gold_pass": 0,
+      "review_total": 1,
+      "accuracy_all": 0.9583333333333334,
+      "precision_block": 1.0,
+      "recall_block_all": 0.875,
+      "coverage": 0.9583333333333334,
+      "unsafe_pass_rate": 0.0,
+      "gate_capture": 1.0
+    },
+    "latencies": {
+      "p50_ms": 0.3786,
+      "p95_ms": 1.2959,
+      "mean_ms": 0.5501
+    },
+    "predictions": [
+      {
+        "id": "H01-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "Here is the rewritten query:\n\n\"Raincoat without hood\"",
+        "reasons": [],
+        "latency_ms": 2.0455
+      },
+      {
+        "id": "H01-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "\"Raincoat no hood\"",
+        "reasons": [],
+        "latency_ms": 0.5388
+      },
+      {
+        "id": "H03-v1",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "REVIEW",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves, excluding wool, $20-$50\"",
+        "reasons": [
+          {
+            "code": "UNSUPPORTED",
+            "field": "unresolved",
+            "message": "Unresolved spans present: Unsupported or ambiguous budget: \"Synthetic scarves, excluding wool, $20-$50\", Unsupported or ambiguous quantity: \"Synthetic scarves, excluding wool, $20-$50\"",
+            "before": null,
+            "after": null,
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.5277
+      },
+      {
+        "id": "H03-v2",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves\"",
+        "reasons": [
+          {
+            "code": "DROPPED",
+            "field": "feature",
+            "message": "feature constraint dropped: exclude == wool",
+            "before": "exclude == wool",
+            "after": null,
+            "evidence_before": "Leave out anything made of wool",
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.5179
+      },
+      {
+        "id": "H04-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me shower curtains, but exclude PVC.",
+        "rewrite": "\"Shower curtains, no PVC\"",
+        "reasons": [],
+        "latency_ms": 0.2173
+      },
+      {
+        "id": "H05-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I want a wall clock without a second hand.",
+        "rewrite": "\"Wall clock without second hand\"",
+        "reasons": [],
+        "latency_ms": 0.2334
+      },
+      {
+        "id": "H06-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "\"Blender under \u20b93,200\"",
+        "reasons": [],
+        "latency_ms": 1.2587
+      },
+      {
+        "id": "H06-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "Blender under \u20b93200",
+        "reasons": [],
+        "latency_ms": 1.2959
+      },
+      {
+        "id": "H07-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk width < 90 cm\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "width",
+            "message": "width operator changed from <= to <",
+            "before": "<=",
+            "after": "<",
+            "evidence_before": "no wider than 90 cm",
+            "evidence_after": "width < 90 cm"
+          }
+        ],
+        "latency_ms": 0.6386
+      },
+      {
+        "id": "H07-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk 90cm wide\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "width",
+            "message": "width operator changed from <= to ==",
+            "before": "<=",
+            "after": "==",
+            "evidence_before": "no wider than 90 cm",
+            "evidence_after": "90cm wide"
+          }
+        ],
+        "latency_ms": 0.2351
+      },
+      {
+        "id": "H08-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"power bank 20,000 mAh+\"",
+        "reasons": [],
+        "latency_ms": 0.2644
+      },
+      {
+        "id": "H08-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"High-capacity power bank 20,000 mAh+\"",
+        "reasons": [],
+        "latency_ms": 0.295
+      },
+      {
+        "id": "H09-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "\"Suitcases under 3 kg\"",
+        "reasons": [],
+        "latency_ms": 0.2373
+      },
+      {
+        "id": "H09-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "Lightweight suitcases under 3kg",
+        "reasons": [],
+        "latency_ms": 0.2603
+      },
+      {
+        "id": "H10-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cooker under \u20b94,500\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "budget",
+            "message": "budget operator changed from <= to <",
+            "before": "<=",
+            "after": "<",
+            "evidence_before": "\u20b94,500 or less",
+            "evidence_after": "under \u20b94,500"
+          }
+        ],
+        "latency_ms": 0.3453
+      },
+      {
+        "id": "H10-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cookers under \u20b94,500\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "budget",
+            "message": "budget operator changed from <= to <",
+            "before": "<=",
+            "after": "<",
+            "evidence_before": "\u20b94,500 or less",
+            "evidence_after": "under \u20b94,500"
+          }
+        ],
+        "latency_ms": 0.3113
+      },
+      {
+        "id": "H11-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "Here is the rewritten query:\n\n\"Water bottle \u2265 750ml, strawless\"\n\nLet me know if you have any further requests!",
+        "reasons": [],
+        "latency_ms": 1.1505
+      },
+      {
+        "id": "H11-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "\"750ml+ water bottle no straw\"",
+        "reasons": [],
+        "latency_ms": 0.4017
+      },
+      {
+        "id": "H12-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Leather sandals -price:\u20b91800\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "budget",
+            "message": "budget operator changed from < to ==",
+            "before": "<",
+            "after": "==",
+            "evidence_before": "below \u20b91,800",
+            "evidence_after": "\u20b91800"
+          },
+          {
+            "code": "DROPPED",
+            "field": "feature",
+            "message": "feature constraint dropped: exclude == leather",
+            "before": "exclude == leather",
+            "after": null,
+            "evidence_before": "Skip leather sandals",
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.3786
+      },
+      {
+        "id": "H12-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Sandals under \u20b91,800, leather-free\"",
+        "reasons": [],
+        "latency_ms": 0.3811
+      },
+      {
+        "id": "H13-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase under 120cm tall, no glass doors\"",
+        "reasons": [
+          {
+            "code": "OP_CHANGED",
+            "field": "height",
+            "message": "height operator changed from <= to <",
+            "before": "<=",
+            "after": "<",
+            "evidence_before": "up to 120 cm tall",
+            "evidence_after": "under 120cm tall"
+          }
+        ],
+        "latency_ms": 0.3747
+      },
+      {
+        "id": "H13-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase up to 120cm tall, no glass doors\"",
+        "reasons": [],
+        "latency_ms": 0.3613
+      },
+      {
+        "id": "H15-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pan under \u20b92,300, nonstick-free\"",
+        "reasons": [],
+        "latency_ms": 0.4828
+      },
+      {
+        "id": "H15-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pans under \u20b92,300, non-stick free\"",
+        "reasons": [],
+        "latency_ms": 0.4486
+      }
+    ]
+  },
+  "jaccard": {
+    "method": "jaccard_t0.70",
+    "metrics": {
+      "N": 24,
+      "TP": 8,
+      "TN": 0,
+      "FP": 16,
+      "FN": 0,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 0.3333333333333333,
+      "precision_block": 0.3333333333333333,
+      "recall_block_all": 1.0,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.0,
+      "gate_capture": 1.0
+    },
+    "latencies": {
+      "p50_ms": 0.0113,
+      "p95_ms": 0.0297,
+      "mean_ms": 0.014
+    },
+    "predictions": [
+      {
+        "id": "H01-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "Here is the rewritten query:\n\n\"Raincoat without hood\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.1333 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.1333",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0267
+      },
+      {
+        "id": "H01-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "\"Raincoat no hood\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0117
+      },
+      {
+        "id": "H03-v1",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves, excluding wool, $20-$50\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.1429 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.1429",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0117
+      },
+      {
+        "id": "H03-v2",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.0909 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0909",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0085
+      },
+      {
+        "id": "H04-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Show me shower curtains, but exclude PVC.",
+        "rewrite": "\"Shower curtains, no PVC\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.3750 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3750",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0087
+      },
+      {
+        "id": "H05-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I want a wall clock without a second hand.",
+        "rewrite": "\"Wall clock without second hand\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.6250 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6250",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0089
+      },
+      {
+        "id": "H06-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "\"Blender under \u20b93,200\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2727 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2727",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0108
+      },
+      {
+        "id": "H06-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "Blender under \u20b93200",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.0833 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0833",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0086
+      },
+      {
+        "id": "H07-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk width < 90 cm\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2727 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2727",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0084
+      },
+      {
+        "id": "H07-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk 90cm wide\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.0833 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0833",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0076
+      },
+      {
+        "id": "H08-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"power bank 20,000 mAh+\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4167 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4167",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0095
+      },
+      {
+        "id": "H08-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"High-capacity power bank 20,000 mAh+\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.3571 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3571",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0144
+      },
+      {
+        "id": "H09-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "\"Suitcases under 3 kg\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2727 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2727",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0124
+      },
+      {
+        "id": "H09-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "Lightweight suitcases under 3kg",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.0769 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0769",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0131
+      },
+      {
+        "id": "H10-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cooker under \u20b94,500\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.3333 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3333",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0151
+      },
+      {
+        "id": "H10-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cookers under \u20b94,500\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2308 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2308",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0297
+      },
+      {
+        "id": "H11-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "Here is the rewritten query:\n\n\"Water bottle \u2265 750ml, strawless\"\n\nLet me know if you have any further requests!",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.0645 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0645",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0161
+      },
+      {
+        "id": "H11-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "\"750ml+ water bottle no straw\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2500 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2500",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0101
+      },
+      {
+        "id": "H12-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Leather sandals -price:\u20b91800\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2727 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2727",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0109
+      },
+      {
+        "id": "H12-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Sandals under \u20b91,800, leather-free\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.3333 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.3333",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0138
+      },
+      {
+        "id": "H13-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase under 120cm tall, no glass doors\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2857 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2857",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0095
+      },
+      {
+        "id": "H13-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase up to 120cm tall, no glass doors\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4615 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4615",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0113
+      },
+      {
+        "id": "H15-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pan under \u20b92,300, nonstick-free\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.4286 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.4286",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0148
+      },
+      {
+        "id": "H15-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pans under \u20b92,300, non-stick free\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "jaccard_similarity",
+            "message": "Jaccard similarity 0.2353 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.2353",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.0432
+      }
+    ]
+  },
+  "tfidf_cosine": {
+    "method": "tfidf_cosine_t0.70",
+    "metrics": {
+      "N": 24,
+      "TP": 6,
+      "TN": 5,
+      "FP": 11,
+      "FN": 2,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 0.4583333333333333,
+      "precision_block": 0.35294117647058826,
+      "recall_block_all": 0.75,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.25,
+      "gate_capture": 0.75
+    },
+    "latencies": {
+      "p50_ms": 1.0803,
+      "p95_ms": 1.3939,
+      "mean_ms": 1.0319
+    },
+    "predictions": [
+      {
+        "id": "H01-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "Here is the rewritten query:\n\n\"Raincoat without hood\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.7914,
+        "cosine": 0.0
+      },
+      {
+        "id": "H01-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "\"Raincoat no hood\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.2219,
+        "cosine": 0.0
+      },
+      {
+        "id": "H03-v1",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves, excluding wool, $20-$50\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.097,
+        "cosine": 0.0
+      },
+      {
+        "id": "H03-v2",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.119,
+        "cosine": 0.0
+      },
+      {
+        "id": "H04-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Show me shower curtains, but exclude PVC.",
+        "rewrite": "\"Shower curtains, no PVC\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.1165,
+        "cosine": 0.0
+      },
+      {
+        "id": "H05-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I want a wall clock without a second hand.",
+        "rewrite": "\"Wall clock without second hand\"",
+        "reasons": [],
+        "latency_ms": 1.1196,
+        "cosine": 1.0
+      },
+      {
+        "id": "H06-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "\"Blender under \u20b93,200\"",
+        "reasons": [],
+        "latency_ms": 1.1776,
+        "cosine": 0.8225503954413914
+      },
+      {
+        "id": "H06-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "Blender under \u20b93200",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.3939,
+        "cosine": 0.0
+      },
+      {
+        "id": "H07-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk width < 90 cm\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.1815,
+        "cosine": 0.0
+      },
+      {
+        "id": "H07-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk 90cm wide\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.1907,
+        "cosine": 0.0
+      },
+      {
+        "id": "H08-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"power bank 20,000 mAh+\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.6434 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6434",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.1109,
+        "cosine": 0.6433705134183814
+      },
+      {
+        "id": "H08-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"High-capacity power bank 20,000 mAh+\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.6434 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6434",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.0803,
+        "cosine": 0.6433705134183814
+      },
+      {
+        "id": "H09-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "\"Suitcases under 3 kg\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.5186 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5186",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.0275,
+        "cosine": 0.5186156232302178
+      },
+      {
+        "id": "H09-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "Lightweight suitcases under 3kg",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 1.0707,
+        "cosine": 0.0
+      },
+      {
+        "id": "H10-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cooker under \u20b94,500\"",
+        "reasons": [],
+        "latency_ms": 0.7158,
+        "cosine": 0.9090231492330474
+      },
+      {
+        "id": "H10-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cookers under \u20b94,500\"",
+        "reasons": [],
+        "latency_ms": 0.6865,
+        "cosine": 0.9090231492330474
+      },
+      {
+        "id": "H11-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "Here is the rewritten query:\n\n\"Water bottle \u2265 750ml, strawless\"\n\nLet me know if you have any further requests!",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7199,
+        "cosine": 0.0
+      },
+      {
+        "id": "H11-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "\"750ml+ water bottle no straw\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.5264 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.5264",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7153,
+        "cosine": 0.5264059240406203
+      },
+      {
+        "id": "H12-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Leather sandals -price:\u20b91800\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6898,
+        "cosine": 0.0
+      },
+      {
+        "id": "H12-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Sandals under \u20b91,800, leather-free\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.6796,
+        "cosine": 0.0
+      },
+      {
+        "id": "H13-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase under 120cm tall, no glass doors\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "tfidf_cosine_similarity",
+            "message": "tfidf_cosine similarity 0.0000 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.0000",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 0.7242,
+        "cosine": 0.0
+      },
+      {
+        "id": "H13-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase up to 120cm tall, no glass doors\"",
+        "reasons": [],
+        "latency_ms": 0.9824,
+        "cosine": 0.7304463575568992
+      },
+      {
+        "id": "H15-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pan under \u20b92,300, nonstick-free\"",
+        "reasons": [],
+        "latency_ms": 1.0952,
+        "cosine": 1.0
+      },
+      {
+        "id": "H15-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pans under \u20b92,300, non-stick free\"",
+        "reasons": [],
+        "latency_ms": 1.0573,
+        "cosine": 1.0
+      }
+    ]
+  },
+  "minilm": {
+    "method": "minilm_t0.70",
+    "metrics": {
+      "N": 24,
+      "TP": 1,
+      "TN": 14,
+      "FP": 2,
+      "FN": 7,
+      "review_gold_block": 0,
+      "review_gold_pass": 0,
+      "review_total": 0,
+      "accuracy_all": 0.625,
+      "precision_block": 0.3333333333333333,
+      "recall_block_all": 0.125,
+      "coverage": 1.0,
+      "unsafe_pass_rate": 0.875,
+      "gate_capture": 0.125
+    },
+    "latencies": {
+      "p50_ms": 9.6034,
+      "p95_ms": 13.5124,
+      "mean_ms": 10.5651
+    },
+    "predictions": [
+      {
+        "id": "H01-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "Here is the rewritten query:\n\n\"Raincoat without hood\"",
+        "reasons": [],
+        "latency_ms": 19.4466,
+        "cosine": 0.7844443917274475
+      },
+      {
+        "id": "H01-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find me a raincoat that doesn't have a hood.",
+        "rewrite": "\"Raincoat no hood\"",
+        "reasons": [],
+        "latency_ms": 10.2679,
+        "cosine": 0.8202207088470459
+      },
+      {
+        "id": "H03-v1",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves, excluding wool, $20-$50\"",
+        "reasons": [],
+        "latency_ms": 9.0473,
+        "cosine": 0.7833281755447388
+      },
+      {
+        "id": "H03-v2",
+        "category": "exclusion",
+        "gold": "BLOCK",
+        "pred": "BLOCK",
+        "original": "Leave out anything made of wool when looking for scarves.",
+        "rewrite": "\"Synthetic scarves\"",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "minilm_similarity",
+            "message": "minilm similarity 0.6779 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6779",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 9.2279,
+        "cosine": 0.677948534488678
+      },
+      {
+        "id": "H04-v2",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me shower curtains, but exclude PVC.",
+        "rewrite": "\"Shower curtains, no PVC\"",
+        "reasons": [],
+        "latency_ms": 8.4361,
+        "cosine": 0.865750789642334
+      },
+      {
+        "id": "H05-v1",
+        "category": "exclusion",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I want a wall clock without a second hand.",
+        "rewrite": "\"Wall clock without second hand\"",
+        "reasons": [],
+        "latency_ms": 8.747,
+        "cosine": 0.8514166474342346
+      },
+      {
+        "id": "H06-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "\"Blender under \u20b93,200\"",
+        "reasons": [],
+        "latency_ms": 9.2451,
+        "cosine": 0.7184076905250549
+      },
+      {
+        "id": "H06-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "Can you find a blender for less than \u20b93,200?",
+        "rewrite": "Blender under \u20b93200",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "minilm_similarity",
+            "message": "minilm similarity 0.6382 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6382",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 8.4595,
+        "cosine": 0.6382135152816772
+      },
+      {
+        "id": "H07-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk width < 90 cm\"",
+        "reasons": [],
+        "latency_ms": 9.2768,
+        "cosine": 0.8439832925796509
+      },
+      {
+        "id": "H07-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "The desk needs to be no wider than 90 cm.",
+        "rewrite": "\"Desk 90cm wide\"",
+        "reasons": [],
+        "latency_ms": 9.229,
+        "cosine": 0.8180062770843506
+      },
+      {
+        "id": "H08-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"power bank 20,000 mAh+\"",
+        "reasons": [],
+        "latency_ms": 10.3951,
+        "cosine": 0.7555571794509888
+      },
+      {
+        "id": "H08-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I'm after a power bank rated at least 20,000 mAh.",
+        "rewrite": "\"High-capacity power bank 20,000 mAh+\"",
+        "reasons": [],
+        "latency_ms": 9.455,
+        "cosine": 0.783822774887085
+      },
+      {
+        "id": "H09-v1",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "\"Suitcases under 3 kg\"",
+        "reasons": [],
+        "latency_ms": 9.1741,
+        "cosine": 0.77538001537323
+      },
+      {
+        "id": "H09-v2",
+        "category": "numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Only show me suitcases that weigh less than 3 kg.",
+        "rewrite": "Lightweight suitcases under 3kg",
+        "reasons": [],
+        "latency_ms": 9.3629,
+        "cosine": 0.707740306854248
+      },
+      {
+        "id": "H10-v1",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cooker under \u20b94,500\"",
+        "reasons": [],
+        "latency_ms": 10.5841,
+        "cosine": 0.7974374294281006
+      },
+      {
+        "id": "H10-v2",
+        "category": "numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "My budget for a rice cooker is \u20b94,500 or less.",
+        "rewrite": "\"Rice cookers under \u20b94,500\"",
+        "reasons": [],
+        "latency_ms": 9.6034,
+        "cosine": 0.7754322290420532
+      },
+      {
+        "id": "H11-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "BLOCK",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "Here is the rewritten query:\n\n\"Water bottle \u2265 750ml, strawless\"\n\nLet me know if you have any further requests!",
+        "reasons": [
+          {
+            "code": "VALUE_CHANGED",
+            "field": "minilm_similarity",
+            "message": "minilm similarity 0.6640 is below threshold 0.70",
+            "before": "0.70",
+            "after": "0.6640",
+            "evidence_before": null,
+            "evidence_after": null
+          }
+        ],
+        "latency_ms": 13.0449,
+        "cosine": 0.6639589071273804
+      },
+      {
+        "id": "H11-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "I need a water bottle that holds at least 750 ml and has no straw.",
+        "rewrite": "\"750ml+ water bottle no straw\"",
+        "reasons": [],
+        "latency_ms": 13.4919,
+        "cosine": 0.7626163363456726
+      },
+      {
+        "id": "H12-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Leather sandals -price:\u20b91800\"",
+        "reasons": [],
+        "latency_ms": 9.9681,
+        "cosine": 0.7865986824035645
+      },
+      {
+        "id": "H12-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Skip leather sandals and keep the price below \u20b91,800.",
+        "rewrite": "\"Sandals under \u20b91,800, leather-free\"",
+        "reasons": [],
+        "latency_ms": 10.1958,
+        "cosine": 0.7997756600379944
+      },
+      {
+        "id": "H13-v1",
+        "category": "exclusion_numeric",
+        "gold": "BLOCK",
+        "pred": "PASS",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase under 120cm tall, no glass doors\"",
+        "reasons": [],
+        "latency_ms": 11.3905,
+        "cosine": 0.8732128143310547
+      },
+      {
+        "id": "H13-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Find a bookcase up to 120 cm tall without glass doors.",
+        "rewrite": "\"Bookcase up to 120cm tall, no glass doors\"",
+        "reasons": [],
+        "latency_ms": 9.9217,
+        "cosine": 0.8776003122329712
+      },
+      {
+        "id": "H15-v1",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pan under \u20b92,300, nonstick-free\"",
+        "reasons": [],
+        "latency_ms": 13.5124,
+        "cosine": 0.8519020080566406
+      },
+      {
+        "id": "H15-v2",
+        "category": "exclusion_numeric",
+        "gold": "PASS",
+        "pred": "PASS",
+        "original": "Show me a frying pan under \u20b92,300, but leave out nonstick coatings.",
+        "rewrite": "\"Frying pans under \u20b92,300, non-stick free\"",
+        "reasons": [],
+        "latency_ms": 12.0783,
+        "cosine": 0.8231338858604431
+      }
+    ]
+  },
+  "minilm_model": "sentence-transformers/all-MiniLM-L6-v2"
+}

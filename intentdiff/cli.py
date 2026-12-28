@@ -6,9 +6,10 @@ import json
 from intentdiff.baseline import MiniLMBaseline, compare_jaccard
 from intentdiff.catalogue import preview
 from intentdiff.compare import compare
+from intentdiff.schema import DecisionLabel
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description="Compare original and rewritten queries.")
     parser.add_argument("--original", required=True, help="Original user query.")
     parser.add_argument("--rewrite", required=True, help="Rewritten query.")
@@ -41,7 +42,9 @@ def main() -> None:
     if args.catalogue:
         output["catalogue"] = preview(args.original, args.rewrite)
     print(json.dumps(output, indent=2))
+    # Only a verified PASS may let an automated comparison step succeed.
+    return {DecisionLabel.PASS: 0, DecisionLabel.BLOCK: 1, DecisionLabel.REVIEW: 3}[decision.decision]
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

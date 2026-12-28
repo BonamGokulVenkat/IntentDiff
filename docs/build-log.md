@@ -54,3 +54,13 @@ Local Ollama `llama3:latest` generated 30 rewrites from 15 shopping queries usin
 Fixed strict price comparisons and inclusive versus exclusive centimetre height bounds. Follow-up fixes covered unsupported height wording, negated prices, trailing qualifiers and independent dimensions. All 55 tests passed.
 
 Rules matched 15/24 proposed labels (62.5%) with 0/8 unsafe passes. Seven of the eight BLOCK cases were blocked and one went to REVIEW. These [reviewed pilot results](../results/pilot_eval_review_fixes.json) are development feedback. The final independent holdout remains pending.
+
+## Day 8 - Shopping constraints and release review
+
+Local [Llama 3 extraction](../results/day8_llama3_extraction.json) produced 11 parseable JSON responses across eight queries, including three repairs. Four queries met all extraction and evidence checks. No Groq key was configured. The gate stays offline. API spend was $0.
+
+Extended negation, multiword features, comparison symbols and unit normalization for capacity, weight, volume and width. Fresh adversarial checks exposed missed filters, partial numeric matches, negation scope errors and misleading reasons for reordered bounds. Added uncertainty checks, duplicate handling and conflict isolation. The comparison CLI now exits 0 for PASS, 1 for BLOCK and 3 for REVIEW. The sleeve demo confirmed no changes for the equivalent version. The regressed version dropped the cap and reversed handles, adding Carry and Pro and removing Slim.
+
+All 74 tests passed. At 0.70, with TF-IDF fit on development data and cached CPU MiniLM, all four methods retained their pre-review predictions. Rules matched [48/48 development pairs](../results/dev_eval_day8_review.json) and [23/24 reviewed pilot pairs](../results/pilot_eval_day8_review.json), with 0/26 and 0/8 unsafe passes. Rules p50/p95 were 0.1342/0.2337 ms and 0.3786/1.2959 ms respectively, excluding model loading and fitting. H03-v1 went to REVIEW for an unsupported dollar range. All ten separately labeled REVIEW cases went to REVIEW.
+
+These are development results. The independent 140-pair evaluation remains pending.

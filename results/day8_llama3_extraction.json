@@ -1,0 +1,522 @@
+{
+  "model": {
+    "name": "llama3:latest",
+    "model": "llama3:latest",
+    "modified_at": "2026-03-19T08:24:50.5905156+05:30",
+    "size": 4661224676,
+    "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q4_0",
+      "context_length": 8192,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion"
+    ]
+  },
+  "version": {
+    "version": "0.40.26"
+  },
+  "options": {
+    "temperature": 0,
+    "num_predict": 384
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "enum": [
+                "feature",
+                "battery_capacity",
+                "weight",
+                "volume",
+                "height",
+                "budget"
+              ]
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "==",
+                "<",
+                "<=",
+                ">",
+                ">="
+              ]
+            },
+            "value": {
+              "type": "string"
+            },
+            "unit": {
+              "enum": [
+                null,
+                "mAh",
+                "kg",
+                "ml",
+                "cm",
+                "INR"
+              ]
+            },
+            "polarity": {
+              "type": "string",
+              "enum": [
+                "require",
+                "exclude"
+              ]
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "op",
+            "value",
+            "unit",
+            "polarity",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unresolved": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "constraints",
+      "unresolved"
+    ]
+  },
+  "started": "2026-12-28T16:46:47.289134+00:00",
+  "cases": [
+    {
+      "id": "H01",
+      "query": "Find me a raincoat that doesn't have a hood.",
+      "expected": [
+        {
+          "field": "feature",
+          "op": "==",
+          "value": "hood",
+          "unit": null,
+          "polarity": "exclude",
+          "evidence": "doesn't have a hood"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Find me a raincoat that doesn't have a hood.\"",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence",
+            "constraint 1: check comparison, value and unit against the full source evidence",
+            "constraint 2: check comparison, value and unit against the full source evidence",
+            "constraint 3: check comparison, value and unit against the full source evidence",
+            "constraint 4: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{ \"constraints\": [\n  { \"field\": \"budget\", \"op\": \"<=\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"height\", \"op\": \"<\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"battery_capacity\", \"op\": \"==\", \"value\": \"0\", \"unit\": \"mAh\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" }\n], \"unresolved\": [] }",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:47:35.6558202Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 48346612300,
+            "load_duration": 12473237800,
+            "prompt_eval_count": 200,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 3227626000,
+            "eval_count": 265,
+            "eval_duration": 32622385000
+          },
+          "seconds": 48.3746,
+          "correct": false
+        },
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Find me a raincoat that doesn't have a hood.\"\nPrevious answer: { \"constraints\": [\n  { \"field\": \"budget\", \"op\": \"<=\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"height\", \"op\": \"<\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"battery_capacity\", \"op\": \"==\", \"value\": \"0\", \"unit\": \"mAh\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" }\n], \"unresolved\": [] }\nCorrect these issues: ['constraint 0: check comparison, value and unit against the full source evidence', 'constraint 1: check comparison, value and unit against the full source evidence', 'constraint 2: check comparison, value and unit against the full source evidence', 'constraint 3: check comparison, value and unit against the full source evidence', 'constraint 4: check comparison, value and unit against the full source evidence']",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence",
+            "constraint 1: check comparison, value and unit against the full source evidence",
+            "constraint 2: check comparison, value and unit against the full source evidence",
+            "constraint 3: check comparison, value and unit against the full source evidence",
+            "constraint 4: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{ \"constraints\": [\n  { \"field\": \"budget\", \"op\": \">\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"height\", \"op\": \">\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" },\n  { \"field\": \"battery_capacity\", \"op\": \">\", \"value\": \"0\", \"unit\": \"mAh\", \"polarity\": \"require\", \"evidence\": \"Find me a raincoat that doesn't have a hood.\" }\n], \"unresolved\": [] }",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:48:14.6710777Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 38992037400,
+            "load_duration": 10850600,
+            "prompt_eval_count": 556,
+            "prompt_eval_cached_count": 194,
+            "prompt_eval_duration": 5075935000,
+            "eval_count": 265,
+            "eval_duration": 33867729000
+          },
+          "seconds": 39.0114,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "query": "I want a wall clock without a second hand.",
+      "expected": [
+        {
+          "field": "feature",
+          "op": "==",
+          "value": "second hand",
+          "unit": null,
+          "polarity": "exclude",
+          "evidence": "without a second hand"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"I want a wall clock without a second hand.\"",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence",
+            "constraint 1: check comparison, value and unit against the full source evidence",
+            "constraint 2: check comparison, value and unit against the full source evidence",
+            "constraint 3: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{ \"constraints\": [\n  { \"field\": \"budget\", \"op\": \"==\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"height\", \"op\": \">\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"without a\" }\n], \"unresolved\": [] }",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:48:39.3505786Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 24666889500,
+            "load_duration": 9783600,
+            "prompt_eval_count": 197,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 1170998000,
+            "eval_count": 179,
+            "eval_duration": 23405357000
+          },
+          "seconds": 24.6797,
+          "correct": false
+        },
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"I want a wall clock without a second hand.\"\nPrevious answer: { \"constraints\": [\n  { \"field\": \"budget\", \"op\": \"==\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"height\", \"op\": \">\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"without a\" }\n], \"unresolved\": [] }\nCorrect these issues: ['constraint 0: check comparison, value and unit against the full source evidence', 'constraint 1: check comparison, value and unit against the full source evidence', 'constraint 2: check comparison, value and unit against the full source evidence', 'constraint 3: check comparison, value and unit against the full source evidence']",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence",
+            "constraint 1: check comparison, value and unit against the full source evidence",
+            "constraint 2: check comparison, value and unit against the full source evidence",
+            "constraint 3: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{ \"constraints\": [\n  { \"field\": \"budget\", \"op\": \"==\", \"value\": \"0\", \"unit\": \"INR\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"height\", \"op\": \">\", \"value\": \"0\", \"unit\": \"cm\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"volume\", \"op\": \">\", \"value\": \"0\", \"unit\": \"ml\", \"polarity\": \"require\", \"evidence\": \"without a\" },\n  { \"field\": \"weight\", \"op\": \">\", \"value\": \"0\", \"unit\": \"kg\", \"polarity\": \"require\", \"evidence\": \"without a\" }\n], \"unresolved\": [] }",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:05.4534601Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 26065923800,
+            "load_duration": 32317600,
+            "prompt_eval_count": 449,
+            "prompt_eval_cached_count": 191,
+            "prompt_eval_duration": 3938729000,
+            "eval_count": 179,
+            "eval_duration": 22065919000
+          },
+          "seconds": 26.0961,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "H11-v1 phrase",
+      "query": "Water bottle ≥ 750ml, strawless",
+      "expected": [
+        {
+          "field": "volume",
+          "op": ">=",
+          "value": "750",
+          "unit": "ml",
+          "polarity": "require",
+          "evidence": "≥ 750ml"
+        },
+        {
+          "field": "feature",
+          "op": "==",
+          "value": "straw",
+          "unit": null,
+          "polarity": "exclude",
+          "evidence": "strawless"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Water bottle ≥ 750ml, strawless\"",
+          "json_valid": true,
+          "errors": [],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"volume\",\n    \"op\": \">=\",\n    \"value\": \"750\",\n    \"unit\": \"ml\",\n    \"polarity\": \"require\",\n    \"evidence\": \"Water bottle ≥ 750ml\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:14.7118424Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 9250581500,
+            "load_duration": 9189800,
+            "prompt_eval_count": 198,
+            "prompt_eval_cached_count": 183,
+            "prompt_eval_duration": 1082138000,
+            "eval_count": 66,
+            "eval_duration": 8035023000
+          },
+          "seconds": 9.2618,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "query": "I'm after a power bank rated at least 20,000 mAh.",
+      "expected": [
+        {
+          "field": "battery_capacity",
+          "op": ">=",
+          "value": "20000",
+          "unit": "mAh",
+          "polarity": "require",
+          "evidence": "at least 20,000 mAh"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"I'm after a power bank rated at least 20,000 mAh.\"",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"battery_capacity\",\n    \"op\": \">=\",\n    \"value\": \"20000\",\n    \"unit\": \"mAh\",\n    \"polarity\": \"require\",\n    \"evidence\": \"rated at least 20,000\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:24.0090607Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 9283012000,
+            "load_duration": 10132600,
+            "prompt_eval_count": 203,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 1501138000,
+            "eval_count": 69,
+            "eval_duration": 7765151000
+          },
+          "seconds": 9.2874,
+          "correct": false
+        },
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"I'm after a power bank rated at least 20,000 mAh.\"\nPrevious answer: {\n\"constraints\": [\n  {\n    \"field\": \"battery_capacity\",\n    \"op\": \">=\",\n    \"value\": \"20000\",\n    \"unit\": \"mAh\",\n    \"polarity\": \"require\",\n    \"evidence\": \"rated at least 20,000\"\n  }\n],\n\"unresolved\": []\n}\nCorrect these issues: ['constraint 0: check comparison, value and unit against the full source evidence']",
+          "json_valid": true,
+          "errors": [
+            "constraint 0: check comparison, value and unit against the full source evidence"
+          ],
+          "raw": "{\"constraints\": [\n  {\n    \"field\": \"battery_capacity\",\n    \"op\": \">=\",\n    \"value\": \"20000\",\n    \"unit\": \"mAh\",\n    \"polarity\": \"require\",\n    \"evidence\": \"rated at least 20,000\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:33.5587911Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 9545476700,
+            "load_duration": 7983800,
+            "prompt_eval_count": 295,
+            "prompt_eval_cached_count": 197,
+            "prompt_eval_duration": 1789667000,
+            "eval_count": 68,
+            "eval_duration": 7742195000
+          },
+          "seconds": 9.5506,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "query": "Only show me suitcases that weigh less than 3 kg.",
+      "expected": [
+        {
+          "field": "weight",
+          "op": "<",
+          "value": "3",
+          "unit": "kg",
+          "polarity": "require",
+          "evidence": "less than 3 kg"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Only show me suitcases that weigh less than 3 kg.\"",
+          "json_valid": true,
+          "errors": [],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"weight\",\n    \"op\": \"<\",\n    \"value\": \"3\",\n    \"unit\": \"kg\",\n    \"polarity\": \"require\",\n    \"evidence\": \"weigh less than 3 kg\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:41.9060159Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 8340406400,
+            "load_duration": 7558000,
+            "prompt_eval_count": 201,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 1187011000,
+            "eval_count": 65,
+            "eval_duration": 7138279000
+          },
+          "seconds": 8.3448,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "query": "I need a water bottle that holds at least 750 ml and has no straw.",
+      "expected": [
+        {
+          "field": "volume",
+          "op": ">=",
+          "value": "750",
+          "unit": "ml",
+          "polarity": "require",
+          "evidence": "at least 750 ml"
+        },
+        {
+          "field": "feature",
+          "op": "==",
+          "value": "straw",
+          "unit": null,
+          "polarity": "exclude",
+          "evidence": "no straw"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"I need a water bottle that holds at least 750 ml and has no straw.\"",
+          "json_valid": true,
+          "errors": [],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"volume\",\n    \"op\": \">=\",\n    \"value\": \"750\",\n    \"unit\": \"ml\",\n    \"polarity\": \"require\",\n    \"evidence\": \"that holds at least 750 ml\"\n  },\n  {\n    \"field\": \"feature\",\n    \"op\": \"==\",\n    \"value\": \"straw\",\n    \"unit\": null,\n    \"polarity\": \"exclude\",\n    \"evidence\": \"has no straw\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:49:56.8798686Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 14933888200,
+            "load_duration": 8757400,
+            "prompt_eval_count": 204,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 1447090000,
+            "eval_count": 116,
+            "eval_duration": 13473079000
+          },
+          "seconds": 14.9629,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "query": "Find a bookcase up to 120 cm tall without glass doors.",
+      "expected": [
+        {
+          "field": "height",
+          "op": "<=",
+          "value": "120",
+          "unit": "cm",
+          "polarity": "require",
+          "evidence": "up to 120 cm tall"
+        },
+        {
+          "field": "feature",
+          "op": "==",
+          "value": "glass doors",
+          "unit": null,
+          "polarity": "exclude",
+          "evidence": "without glass doors"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Find a bookcase up to 120 cm tall without glass doors.\"",
+          "json_valid": true,
+          "errors": [],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"height\",\n    \"op\": \"<=\",\n    \"value\": \"120\",\n    \"unit\": \"cm\",\n    \"polarity\": \"require\",\n    \"evidence\": \"up to 120 cm tall\"\n  },\n  {\n    \"field\": \"feature\",\n    \"op\": \"==\",\n    \"value\": \"glass doors\",\n    \"unit\": null,\n    \"polarity\": \"exclude\",\n    \"evidence\": \"without glass doors\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:50:12.2774992Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 15389300300,
+            "load_duration": 7531100,
+            "prompt_eval_count": 202,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 1252181000,
+            "eval_count": 115,
+            "eval_duration": 14122701000
+          },
+          "seconds": 15.3944,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "development variant",
+      "query": "Blender no less than INR 3200",
+      "expected": [
+        {
+          "field": "budget",
+          "op": ">=",
+          "value": "3200",
+          "unit": "INR",
+          "polarity": "require",
+          "evidence": "no less than INR 3200"
+        }
+      ],
+      "attempts": [
+        {
+          "prompt": "Extract every explicit shopping filter in the query. Ignore the product itself.\nReturn JSON with constraints and unresolved arrays. Each constraint has field, op, value,\nunit, polarity and evidence. Use field battery_capacity for mAh, weight for kg, volume\nfor ml, height for cm, budget for INR. Numeric value is a decimal string without units\nor commas. Preserve strict vs inclusive limits using <, <=, >, >= or ==. Numeric\npolarity is require. For feature use ==, null unit, and the complete lowercase feature\nnoun phrase without an article. Use exclude for unwanted features (including -less),\nrequire for wanted ones. Evidence must be an exact continuous substring of the query\nincluding the comparison or negation and its object. Put unclear spans in unresolved.\nUse [] for unresolved when clear. Do not invent filters. Query (JSON string):\n\"Blender no less than INR 3200\"",
+          "json_valid": true,
+          "errors": [],
+          "raw": "{\n\"constraints\": [\n  {\n    \"field\": \"budget\",\n    \"op\": \">=\",\n    \"value\": \"3200\",\n    \"unit\": \"INR\",\n    \"polarity\": \"require\",\n    \"evidence\": \"no less than INR 3200\"\n  }\n],\n\"unresolved\": []\n}",
+          "server": {
+            "model": "llama3:latest",
+            "created_at": "2026-12-28T16:50:21.592183Z",
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 9308386000,
+            "load_duration": 7967100,
+            "prompt_eval_count": 199,
+            "prompt_eval_cached_count": 183,
+            "prompt_eval_duration": 1155709000,
+            "eval_count": 70,
+            "eval_duration": 8139051000
+          },
+          "seconds": 9.3132,
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 214.364
+}
