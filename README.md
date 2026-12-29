@@ -1,5 +1,51 @@
 # IntentDiff
 
+Regression testing for shopping query rewriters. Compare the old and new rewrites of one request, inspect the evidence, and see which fictional products enter or leave. Only the candidate can authorize the release.
+
+## Run the interactive demo
+
+From the repository root with Python 3.13 in PowerShell, use a dedicated environment.
+
+```powershell
+py -3.13 -m venv .cache/demo
+./.cache/demo/Scripts/python.exe -m pip install -r requirements-demo.txt
+./.cache/demo/Scripts/python.exe app.py
+```
+
+Open the local URL printed by Gradio. Try **Faithful rewrite**, **Dropped price + reversed handles**, and **Ambiguous location**. The catalogue contains five synthetic sleeves. An unsupported preview means unknown impact. No LLM or network lookup is required for decisions.
+
+## Release workflow
+
+`app.py` and `release_gate.py` share one assessment function. The frozen extractor produces typed evidence for each original/rewrite comparison. The comparator reports additions, drops, changes, reversals and uncertainty. The catalogue independently computes membership transitions. An invalid baseline input or exception fails the entire run. A valid baseline decision is diagnostic, so a candidate can fix an earlier BLOCK.
+
+```bash
+python release_gate.py fixtures/faithful.json --out release/ok
+python release_gate.py fixtures/regressed.json --out release/blocked
+python release_gate.py fixtures/ambiguous.json --out release/review
+```
+
+Supply exactly three nonblank JSON strings named `original`, `baseline`, `candidate` (maximum 2,000 characters each). Read `gate.json` and `gate.txt`. The **release runner** exits 0 only on a valid candidate PASS and 1 on rejection. The single-pair CLI below has its own exit codes. The [Actions workflow](.github/workflows/release.yml) runs the suite and gates a faithful development fixture on pushes and PRs. Manual dispatch can demonstrate an intentionally failed run. Reports upload even on rejection. To gate real releases replace the fixture with your versioned candidate data and require the release job in branch protection. This demo does not configure branch protection or deploy a rewriter.
+
+## Provisional benchmark and replay
+
+[Full results and limitations](docs/provisional-results.md) · **AI-assisted labels, human review pending.** On 164 binary rows the rules passed zero of 30 proposed regressions, but deferred 84 rows and achieved 40.24% accuracy. Do not substitute the smaller development scores below. The original construction files and checksums are historical. Use only `data/provisional/` for this snapshot. Blinded sheets and keys stay local and separate. Annotators must not consult repository labels.
+
+After installing the benchmark dependencies below, run from Git Bash. The offline MiniLM command needs previously cached weights.
+
+```bash
+python -m unittest discover
+python -B experiments/check_freeze.py
+export HF_HUB_OFFLINE=1 PYTHONIOENCODING=utf-8
+python -B -m intentdiff.evaluate --data data/provisional/binary.jsonl --fit-data data/dev.jsonl --threshold 0.70 --minilm --out .cache/rerun.json
+python -B experiments/report_mvp.py
+```
+
+The last command verifies snapshot checksums and summarizes the published predictions, leaving reruns separate. To repeat the optional local judge, use a disposable checkout without the existing judge output and run `python -B experiments/local_judge.py` with the pinned Ollama model already installed. A 420-second budget is checked between requests. The judge never receives labels. Generation checkpoints and audit steps are documented in [labeling guidelines](docs/holdout-labeling.md). The snapshot builder is a maintainer script using local annotation materials. Preserve the checkpoint and labels when reproducing scores.
+
+## Free Gradio Space
+
+Run `python prepare_space.py` once to assemble a clean `.cache/intentdiff-space` folder. On Hugging Face create a new Gradio Space using CPU Basic free hardware. In Files upload **the contents** of that folder at the Space root, including its README metadata, requirements, fixtures, data and intentdiff subfolders. Commit in the Space, wait for Running, then exercise all three buttons. No keys, model weights or benchmark files belong in the Space.
+
 ## Problem Statement
 
 LLM-based query rewriters frequently introduce silent constraint regressions—such as altering numeric thresholds, flipping comparison operators, inverting require/exclude polarity, or dropping and adding filters—while preserving high surface or cosine similarity to the original user query. IntentDiff detects and classifies these semantic constraint regressions deterministically.

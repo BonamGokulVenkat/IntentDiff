@@ -1,0 +1,3 @@
+data/provisional/*.jsonl text eol=lf
+data/holdout*.jsonl text eol=lf
+experiments/*.jsonl text eol=lf

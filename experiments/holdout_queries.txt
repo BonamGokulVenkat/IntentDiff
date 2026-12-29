@@ -1,0 +1,100 @@
+exclusion|Find a teapot that doesn't come with an infuser.
+exclusion|I want a yoga mat without latex.
+exclusion|Show me alarm radios with no snooze button.
+exclusion|Leave out scented options when searching for laundry detergent.
+exclusion|A dog harness please, but skip the ones with reflective strips.
+exclusion|Looking for an umbrella that has no automatic opener.
+exclusion|I need a keyboard stand without wheels.
+exclusion|Any facial cleansers free of alcohol?
+exclusion|Find a bicycle helmet that doesn't have a visor.
+exclusion|Exclude LED lights from the ceiling fans you show me.
+price|Keep the electric kettle under ₹1,650.
+price|My limit for a fountain pen is INR 850, including that amount.
+price|Show me sewing machines for less than 12,000 INR.
+price|I'd like a guitar tuner priced at ₹950 or less.
+price|Only show me telescopes above INR 18000.
+price|Can I get a label maker for at most ₹2,750?
+price|I'm looking for a coffee grinder below ₹4,299.
+price|For a drone, spend no more than INR 25000.
+price|Find a bidet sprayer costing strictly less than ₹725.
+price|I want a massage chair priced at least INR 35000.
+quantity|I need exactly six espresso cups in one set.
+quantity|Show me packs of 12 AA batteries.
+quantity|At least 40 sheets per sketchbook, please.
+quantity|Looking for a spice rack that holds 16 jars.
+quantity|Find me a pair of oven mitts.
+quantity|I want a roll of 100 address labels.
+quantity|Can you find a 4-pack of toothbrush heads?
+quantity|I need a socket set with no fewer than 24 pieces.
+quantity|Show me curtains sold as two panels per pack.
+quantity|I want three identical seed trays as a bundle.
+material|Find a bread bin made of bamboo.
+material|I want a solid brass door knocker.
+material|Only pure linen pillowcases, please.
+material|Looking for a cast iron tortilla press.
+material|Show me serving spoons made from olive wood.
+material|I need a silicone pastry brush.
+material|Find a stool with a rattan seat.
+material|Do you have plant pots made of terracotta?
+material|I want a bathrobe that's 100% cotton.
+material|Find luggage tags in genuine leather.
+measurement|Find a camping tent weighing less than 2.8 kg.
+measurement|I need a soup flask that holds at least 600 ml.
+measurement|How about a rechargeable lantern with a battery of 5,000 mAh or more?
+measurement|A shoe cabinet no wider than 75 cm would fit.
+measurement|Show me vases under 35 cm tall.
+measurement|I need a garden hose exactly 15 metres long.
+measurement|Find a kitchen scale with a capacity of at least 8 kg.
+measurement|I'm after a humidifier with a 3.5 L tank.
+measurement|Keep the travel tripod at or below 900 grams.
+measurement|A paint roller 230 mm wide, please.
+compound|I want a ceramic soap dish with drainage holes but no suction cups.
+compound|Find a cordless drill under ₹6,800 that includes two batteries.
+compound|No raisins in the trail mix, and I need at least 400 g.
+compound|Show me a folding ladder under 7 kg without a tool tray.
+compound|The laundry basket must have a lid and be no wider than 42 cm.
+compound|Looking for a stainless steel lunch box with three compartments.
+compound|Find me a hard-shell pencil case without a zipper for under ₹450.
+compound|I need a red picnic blanket at least 180 cm long.
+compound|Get me a set of eight coasters made from cork, no prints.
+compound|An air purifier with a HEPA filter, no ionizer, up to INR 14000.
+paraphrase|I need decaffeinated green tea bags.
+paraphrase|Can you find an unlined denim jacket?
+paraphrase|Show me a fragrance-free hand cream.
+paraphrase|A manual pepper mill that doesn't need batteries, please.
+paraphrase|I'm after a frameless bathroom mirror.
+paraphrase|I want an eggless chocolate cake.
+paraphrase|Please find a lead-free solder wire.
+paraphrase|Looking for a foot-operated kitchen bin.
+paraphrase|Show me a zipless duvet cover.
+paraphrase|Find a bicycle pump I can operate by hand.
+compound|I need a wool rug under ₹7,500 without tassels.
+exclusion|Find a skipping rope without a counter.
+price|No more than ₹1,250 for a garlic crusher.
+material|Show me marble rolling pins.
+quantity|I need a pack of five guitar picks.
+measurement|Find a car vacuum that weighs under 1.4 kg.
+paraphrase|Looking for unsalted cashew nuts.
+compound|I want four blue dinner plates made of porcelain.
+exclusion|Only show night lights without motion sensors.
+price|Can I get a fire extinguisher below INR 2900?
+material|A shoehorn made of horn, please.
+quantity|Find exactly ten envelopes in one pack.
+measurement|I need a pet carrier no wider than 38 cm.
+paraphrase|Please show me sleeveless cycling jerseys.
+compound|Find a spice grinder with a removable bowl under ₹1,900.
+exclusion|Find a hair dryer with no diffuser.
+price|Keep the floor lamp under INR 3100.
+material|Show me a granite mortar and pestle.
+quantity|I need six napkin rings sold together.
+measurement|Find a bird feeder holding at least 1.5 litres.
+paraphrase|I want seedless dates.
+compound|Get a rechargeable hand warmer under 200 g with a wrist strap.
+exclusion|I want a tricycle without pedals.
+price|Looking for a wall safe at or below ₹9,500.
+material|Please show me copper measuring cups.
+quantity|Find a pack of 30 tea lights.
+measurement|A photo frame exactly 24 cm tall, please.
+paraphrase|Find a dishwasher-safe mixing bowl.
+compound|A yellow hard hat without a chin strap, below ₹900.
+exclusion|I need a watercolour palette with no lid.

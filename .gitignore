@@ -5,3 +5,7 @@ __pycache__/
 .env
 .cache/
 *.log
+release/
+experiments/*_key.json
+docs/*review.html
+data/holdout_blind.jsonl

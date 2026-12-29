@@ -1,0 +1,33 @@
+name: IntentDiff
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      example:
+        type: choice
+        options: [faithful, regressed, ambiguous]
+        default: faithful
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m unittest test_release_gate
+      - name: Enforce candidate decision
+        env:
+          EXAMPLE: ${{ inputs.example || 'faithful' }}
+        run: python release_gate.py "fixtures/$EXAMPLE.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-decision
+          path: release/
+          if-no-files-found: warn

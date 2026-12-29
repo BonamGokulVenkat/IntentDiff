@@ -64,3 +64,9 @@ Extended negation, multiword features, comparison symbols and unit normalization
 All 74 tests passed. At 0.70, with TF-IDF fit on development data and cached CPU MiniLM, all four methods retained their pre-review predictions. Rules matched [48/48 development pairs](../results/dev_eval_day8_review.json) and [23/24 reviewed pilot pairs](../results/pilot_eval_day8_review.json), with 0/26 and 0/8 unsafe passes. Rules p50/p95 were 0.1342/0.2337 ms and 0.3786/1.2959 ms respectively, excluding model loading and fitting. H03-v1 went to REVIEW for an unsupported dollar range. All ten separately labeled REVIEW cases went to REVIEW.
 
 These are development results. The independent 140-pair evaluation remains pending.
+
+## December 29, 2026 — MVP integration and provisional evaluation
+
+Kept the frozen core at 76bf75e. Applied five audit referrals in a separate snapshot and added six local Llama 3 groups. Of 188 raw responses, 164 are provisionally binary, 22 require review and two remain quarantined. There are 143 distinct binary pairs and 72 fully labeled groups. Human annotation is pending.
+
+Added a two-version release runner, Actions workflow, local Gradio demo and minimal Space packaging. All 82 tests passed. Verified approval, rejection, review and product transitions through the live Gradio endpoint. The [five-method provisional report](provisional-results.md) records 0/30 unsafe passes for rules with 51.22% abstention. The local judge completed every row. No paid API costs. No public Space deployment was performed.
