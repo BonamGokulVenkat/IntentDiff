@@ -59,6 +59,8 @@ def render(original, baseline, candidate):
         output += f'<div class="card"><small>{k.upper()}</small> &nbsp; <span class="tag {label}">{label}</span>'
         for r in d["reasons"]:
             output += f'<div class="fact"><strong>{escape(r["code"])}</strong> · {escape(r["message"])}</div>'
+        if d["uncertainties"]:
+            output += '<div class="fact">Unresolved · ' + escape(" / ".join(d["uncertainties"])) + '</div>'
         output += facts(d["rewrite_constraints"])
         impact = preview(original,inputs[k])
         output += '<div class="fact"><small>CATALOGUE IMPACT</small></div>'
@@ -76,7 +78,7 @@ def build():
     samples = examples()
     with gr.Blocks(title="IntentDiff | Release check") as demo:
         gr.HTML('<div class="hero"><span>SHOPPING SEARCH &nbsp; / &nbsp; RELEASE CHECK</span>'
-                '<h1>IntentDiff</h1>Catch a lost price limit or reversed exclusion before a rewrite changes what shoppers see.</div>')
+                '<h1>IntentDiff V2</h1>Catch a lost price limit or reversed exclusion before a rewrite changes what shoppers see.</div>')
         gr.Markdown("### Try a release scenario")
         with gr.Row():
             buttons = [gr.Button(x) for x in ("Faithful rewrite","Dropped price + reversed handles","Ambiguous location")]
@@ -96,7 +98,7 @@ def build():
             box.input(lambda: "Inputs changed. Run the check again.",outputs=out,api_name=False)
         run.click(render,boxes,out,api_name="check_release")
         gr.Markdown("**Release policy** · Both versions are checked against the original. Only a candidate PASS permits approval. "
-                    "BLOCK and REVIEW stop release. English rules can miss unfamiliar wording. "
+                    "BLOCK and REVIEW stop release. Checks known products, colors, materials, packs and limits. Unfamiliar wording can be missed or deferred. "
                     "The five-product sleeve catalogue is synthetic and separate from the decision. No external search.")
     return demo
 

@@ -3,6 +3,7 @@
 from decimal import Decimal
 import re
 
+from intentdiff import shopping
 from intentdiff.schema import Constraint, ExtractionResult
 
 _OP_MAP = {
@@ -181,7 +182,7 @@ _FEATURE_RE = re.compile(
     rf"(?P<term>{_WORD}(?:\s+{_WORD}){{0,2}})", re.I,
 )
 _ALIAS_RE = re.compile(
-    r"\b(?:(?P<less>straw|hood)less|(?P<free>non-?stick|leather|pvc|wool|gluten|sugar|"
+    r"\b(?:(?P<less>straw|hood|collar)less|(?P<free>non-?stick|leather|pvc|wool|gluten|sugar|"
     r"peanut|dairy|straw|hood)[ -]free)\b", re.I,
 )
 _AMBIGUOUS_LIST = re.compile(
@@ -329,7 +330,7 @@ def _measurement(query: str, m: re.Match[str]) -> tuple[str, Constraint | None]:
     return field, Constraint(field, op, value, unit, "require", m.group())
 
 
-def extract(query: str) -> ExtractionResult:
+def extract(query: str, *, identity: bool = False) -> ExtractionResult:
     """Extract structured hard constraints and unresolved spans from a query."""
     if not isinstance(query, str) or not query.strip():
         raise ValueError("Query must be a non-empty string.")
@@ -443,7 +444,8 @@ def extract(query: str) -> ExtractionResult:
                 unresolved_fields.add("feature")
                 consumed.append(m.span())
             else:
-                add_constraint(Constraint("feature", "==", term, None, "exclude", m.group()), m.span())
+                field = "material" if term in shopping.MATERIALS else "feature"
+                add_constraint(Constraint(field, "==", term, None, "exclude", m.group()), m.span())
 
     for m in _FEATURE_RE.finditer(query):
         if _overlaps(m.span(), consumed):
@@ -456,6 +458,10 @@ def extract(query: str) -> ExtractionResult:
         material = re.fullmatch(r"(leather|wool|pvc|silk|cotton) (?:sandals|shoes|bags|jackets|scarves)", term)
         if material and m["negative"]:
             term = material[1]
+            product = m.group().split()[-1]
+            if identity and product.lower() in shopping.NAMES:
+                add_constraint(Constraint("product", "==", shopping.NAMES[product.lower()], None,
+                                          "require", product), (m.end()-len(product),m.end()))
         if (term == "seconds"
                 or _UNSUPPORTED_NEGATION.search(query[:m.start()])
                 or re.match(rf"\s+{_WORD}", query[m.end():], re.I)
@@ -464,7 +470,8 @@ def extract(query: str) -> ExtractionResult:
             unresolved_fields.add("feature")
             continue
         polarity = "exclude" if m["negative"] else "require"
-        add_constraint(Constraint("feature", "==", term, None, polarity, m.group()), m.span())
+        field = "color" if term in shopping.COLORS else "material" if term in shopping.MATERIALS else "feature"
+        add_constraint(Constraint(field, "==", term, None, polarity, m.group()), m.span())
 
     for m in _NEGATION_HINT.finditer(query):
         if not _overlaps(m.span(), consumed):
@@ -497,6 +504,7 @@ def extract(query: str) -> ExtractionResult:
         if tail and not _overlaps(tail.span("word"), consumed):
             unresolved_fields.add("feature")
 
+    shopping.enrich(query, consumed, add_constraint, unresolved_fields, identity)
     # Check materials after explicit exclusions and features have claimed their spans.
     for m in _MATERIAL_RE.finditer(query):
         if not _overlaps(m.span(), consumed):
@@ -521,7 +529,7 @@ def extract(query: str) -> ExtractionResult:
     for msg in detect_contradictions(constraints):
         if msg not in seen_unresolved:
             seen_unresolved.add(msg)
-            unresolved.append(msg)
+            unresolved.append("Contradictory requirements: " + msg)
 
     # Unresolved: c) fallback if no constraints and no unresolved spans yet
     if not constraints and not unresolved:
@@ -529,6 +537,28 @@ def extract(query: str) -> ExtractionResult:
         if any(tok not in _BARE_DOMAIN_NOUNS for tok in tokens):
             unresolved.append(query)
 
+    if (identity and len(constraints) == 1 and constraints[0].field == "product"
+            and query.lower() in _BARE_DOMAIN_NOUNS | {"boots"}):
+        unresolved.append("Unrecognized vocabulary: bare domain without filters")
+    if len({c.value for c in constraints if c.field == "product"}) > 1:
+        unresolved.append("Unexplained residual differences: multiple product roles")
+    if re.search(r"\b(?:wired|wireless)\b",query,re.I) and {"wired","wireless"} <= {c.value for c in constraints}:
+        unresolved.append("Contradictory requirements: wired and wireless")
+    if re.search(r"(?:\band|\bwith|\bof|\bunder|\babove|\bbelow|\bwithout|\bor|[+-])\s*$",query,re.I) and not any(c.evidence.endswith("+") for c in constraints):
+        unresolved.append("Malformed input: dangling modifier")
+    remaining = shopping.residual(query, consumed)
+    if remaining:
+        unresolved.append("Unrecognized vocabulary: " + remaining)
+    if re.search(r"\b(?:or|either|unless)\b", remaining):
+        unresolved.append("Unsupported exclusion or alternative")
+    if any(f in unresolved_fields for f in ("quantity","weight","height","width","budget","volume","battery_capacity")):
+        unresolved.append("Ambiguous measurement")
+    if "feature" in unresolved_fields:
+        unresolved.append("Unsupported exclusion or feature scope")
+    if len({c.value for c in constraints if c.field == "color" and c.polarity == "require"}) > 1:
+        unresolved.append("Contradictory requirements or multiple color scope")
+    if query.count('"') % 2 or re.search(r"[\x00-\x08]|[<>]=?\s*$",query):
+        unresolved.append("Malformed input")
     return ExtractionResult(
         query=query,
         normalized_query=normalized_query,

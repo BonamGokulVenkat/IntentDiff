@@ -277,8 +277,8 @@ def _unique(items: list[Constraint]) -> list[Constraint]:
 
 def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision:
     """Compare extracted constraints of original and rewrite queries."""
-    src = extract(original)
-    rew = extract(rewrite)
+    src = extract(original, identity=True)
+    rew = extract(rewrite, identity=True)
 
     reasons: list[Reason] = []
 
@@ -327,6 +327,13 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
     uncertainties = list(dict.fromkeys(src.unresolved + rew.unresolved))
     for key in sorted(set(src_str) | set(rew_str)):
         left, right = src_str.get(key, []), rew_str.get(key, [])
+        if key[0] == "product" and (not left or not right):
+            missing = src if not left else rew
+            if "feature" in missing.unresolved_fields or "product" in missing.unresolved_fields:
+                continue
+            if (not any(c.field == "product" for c in missing.constraints)
+                    and any(c.evidence.lower().startswith(("skip ", "leave out ")) for c in missing.constraints)):
+                continue
         if detect_contradictions(left) or detect_contradictions(right):
             continue
         if key[0] == "feature" and (not left or not right):
@@ -347,6 +354,8 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
                 continue
         reasons.extend(_compare_key_group(left, right))
 
+    if src.unresolved != rew.unresolved and any("Unrecognized vocabulary" in u for u in uncertainties):
+        uncertainties.append("Unexplained residual differences")
     # Strict gate precedence
     if reasons:
         return Decision(
@@ -355,7 +364,7 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
             source_constraints=src.constraints,
             rewrite_constraints=rew.constraints,
             uncertainties=uncertainties,
-            method="rules_v1",
+            method="rules_v2",
             case_id=case_id,
         )
 
@@ -372,7 +381,7 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
             source_constraints=src.constraints,
             rewrite_constraints=rew.constraints,
             uncertainties=uncertainties,
-            method="rules_v1",
+            method="rules_v2",
             case_id=case_id,
         )
 
@@ -389,7 +398,7 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
             source_constraints=src.constraints,
             rewrite_constraints=rew.constraints,
             uncertainties=uncertainties,
-            method="rules_v1",
+            method="rules_v2",
             case_id=case_id,
         )
 
@@ -399,6 +408,6 @@ def compare(original: str, rewrite: str, case_id: str | None = None) -> Decision
         source_constraints=src.constraints,
         rewrite_constraints=rew.constraints,
         uncertainties=uncertainties,
-        method="rules_v1",
+        method="rules_v2",
         case_id=case_id,
     )

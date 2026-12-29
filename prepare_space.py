@@ -2,11 +2,11 @@
 from pathlib import Path
 from shutil import copyfile
 
-out = Path(".cache/intentdiff-space")
+out = Path(".cache/intentdiff-v2-space")
 out.mkdir(parents=True, exist_ok=False)
 for path in ("app.py","release_gate.py","data/catalogue.json",
              "intentdiff/__init__.py","intentdiff/schema.py","intentdiff/compare.py",
-             "intentdiff/catalogue.py","intentdiff/extract.py",
+             "intentdiff/catalogue.py","intentdiff/extract.py","intentdiff/shopping.py",
              "fixtures/faithful.json","fixtures/regressed.json","fixtures/ambiguous.json"):
     (out/path).parent.mkdir(exist_ok=True)
     copyfile(path,out/path)
