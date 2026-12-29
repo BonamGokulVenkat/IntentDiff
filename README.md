@@ -1,5 +1,27 @@
 # IntentDiff
 
+## V2 candidate · review before adoption
+
+The V1 MVP remains on main at tag `intentdiff-v1`. This branch adds product identity, colors, material purity, packaging and residual checks while retaining the release contract. **[Fresh provisional comparison](docs/v2-results.md)** shows improved regression detection with fewer faithful approvals. Keep V1 deployed pending review. Labels are AI-assisted and independent human verification is pending. The Day 8 and older benchmark sections below describe historical V1 results.
+
+Use the demo instructions below on this branch. To run beside V1 set `$env:GRADIO_SERVER_PORT='7893'` first. Try “blue mug under INR 300” as original and baseline, then change the candidate to “red mug under INR 300” or “torch under INR 300”. Both block. Only laptop sleeves have catalogue impact data.
+
+### Reproduce the fresh comparison
+
+With the evaluation dependencies below and cached MiniLM installed, run from the repository root in a clean clone with tags. The scorer creates new reports exclusively. Copy the published reports elsewhere and use a disposable checkout without the two fresh prediction files before rerunning. The summary command alone reads existing predictions.
+
+```bash
+git worktree add --detach .cache/v1-reference intentdiff-v1
+python -B -m unittest discover
+python -B experiments/v2_score.py v1
+python -B experiments/v2_score.py v2
+python -B experiments/v2_report.py
+```
+
+The scorer verifies snapshot digests and tracked engine files for each version. The independent [protocol](docs/v2-protocol.md) specifies construction. Generation used `python -B experiments/v2_generate.py 90`, then `100` with the same script. Original response text is authoritative. With the saved checkpoint and [judgments](experiments/v2_labels.txt), run `python -B experiments/v2_snapshot.py` to repeat the leakage and count audit. The optional `--freeze` writes new files exclusively. Never apply the ledger to regenerated outputs without fresh annotation.
+
+For a separate V2 hosting bundle run `python prepare_space.py` with the demo environment and then `python experiments/smoke_v2.py`. This branch uses `.cache/intentdiff-v2-space`. Do not upload over V1.
+
 Regression testing for shopping query rewriters. Compare the old and new rewrites of one request, inspect the evidence, and see which fictional products enter or leave. Only the candidate can authorize the release.
 
 ## Run the interactive demo
@@ -44,7 +66,7 @@ The last command verifies snapshot checksums and summarizes the published predic
 
 ## Free Gradio Space
 
-Run `python prepare_space.py` once to assemble a clean `.cache/intentdiff-space` folder. On Hugging Face create a new Gradio Space using CPU Basic free hardware. In Files upload **the contents** of that folder at the Space root, including its README metadata, requirements, fixtures, data and intentdiff subfolders. Commit in the Space, wait for Running, then exercise all three buttons. No keys, model weights or benchmark files belong in the Space.
+Run `python prepare_space.py` once to assemble a clean `.cache/intentdiff-v2-space` folder. After review, create a separate Gradio Space using CPU Basic free hardware. Upload the contents of that folder including its README metadata, requirements, fixtures, data and intentdiff subfolders. No keys, model weights or benchmark files belong in the Space.
 
 ## Problem Statement
 

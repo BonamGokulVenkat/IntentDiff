@@ -1,0 +1,100 @@
+color|Find a purple umbrella for me.
+color|I'm looking for a white ceramic vase.
+color|Show me a red folding chair.
+color|I need a yellow rain jacket.
+color|Can you get me a navy backpack?
+color|Please find a green silicone spatula.
+color|I want a black wireless mouse.
+color|Show me a pink alarm clock.
+color|A brown leather wallet, please.
+color|I'd like a grey cotton towel.
+color|Only show black or navy socks.
+color|I need a blue desk fan with no remote.
+color|Please exclude orange from the lunch bags.
+color|Find a beige cushion with a removable cover.
+color|I want a red and white striped apron.
+material|Find a pure wool sweater for me.
+material|Show me a cork yoga block.
+material|I need a soap dispenser made from glass.
+material|Please find a notebook with a leather cover.
+material|Only show bedsheets that are 100% linen.
+material|Looking for a nylon dog leash.
+material|I want a chopping board made of wood.
+material|Find a brass table lamp.
+material|Show me earrings made from stainless steel.
+material|A porcelain sugar bowl would be nice.
+material|Find a travel pouch made of canvas.
+material|Do you have a wool scarf with no silk?
+material|I need a rubber door mat.
+material|Find me a copper kettle without a whistle.
+material|Show me a silk sleep mask.
+quantity|Find a set of four wine glasses.
+quantity|I'm after a pack of 8 white candles.
+quantity|I need exactly three markers in one box.
+quantity|Show me a 20-pack of paper straws.
+quantity|A bundle of two matching hand towels please.
+quantity|Please find six metal spoons.
+quantity|I want a pack of 10 black pens.
+quantity|Two pillow covers sold together, please.
+quantity|I need a set of 12 dinner forks.
+quantity|Find a bundle of five dish cloths.
+quantity|I need at least 30 trash bags per roll.
+quantity|Show me a box of twelve coloured pencils.
+quantity|I want four glass jars with lids.
+quantity|Find a set of two wooden trays.
+quantity|Show me six rechargeable AAA batteries in a pack.
+exclusion|Please find a jacket without a hood or pockets.
+exclusion|I'm after a wallet with no coin compartment.
+exclusion|Find a shirt that doesn't have a collar.
+exclusion|Show me a saucepan without a lid.
+exclusion|I want an unscented body wash.
+exclusion|Find a wheeled suitcase without a side handle.
+exclusion|Please exclude steel from the drinking bottles.
+exclusion|I need a backpack with no laptop compartment.
+exclusion|Can you find a kettle with no plastic parts?
+exclusion|Show me a pillow without feathers.
+exclusion|I need a phone case without a kickstand.
+exclusion|Find a clock that doesn't have an alarm.
+exclusion|A pair of gloves with no padding please.
+exclusion|I'm after a toy car without batteries.
+exclusion|Find a sugar-free breakfast cereal.
+boundary|Show me a camping stove costing no more than INR 3600.
+boundary|I need a printer priced below INR 7200.
+boundary|Keep my budget for a rocking chair at or below ₹8,250.
+boundary|Find a luggage scale under ₹650.
+boundary|I want a diving watch above INR 5600.
+boundary|Find a bicycle lock costing at least ₹850.
+boundary|Show me a bedside table up to 55 cm tall.
+boundary|How about a storage box under 48 cm wide?
+boundary|I'm after a juice bottle that holds at least 850 ml.
+boundary|I need a travel bag weighing less than 1.8 kg.
+boundary|The camera battery needs at least 2400 mAh.
+boundary|Please find a TV stand no wider than 105 cm.
+boundary|A laptop weighing at most 1.6 kg please.
+boundary|I want a mixing bowl with a capacity of at least 2 L.
+boundary|Show me a compact heater for at most ₹3,750.
+compound|I need a black torch under ₹780 with a rechargeable battery.
+compound|Find a red bicycle with no basket.
+compound|Show me a blue backpack that weighs under 800 g.
+compound|I want a steel water jug with a lid.
+compound|Please get a green notebook with at least 80 pages.
+compound|Find me a ceramic mug without a handle for under INR 550.
+compound|I need two grey shirts made of cotton.
+compound|Can I get a waterproof speaker below ₹2,850?
+compound|Show me a pack of 4 red toothbrushes.
+compound|Find a kitchen cabinet with no drawers up to 95 cm tall.
+compound|I want a black charger with two USB ports.
+compound|Please find a cotton hat without a logo.
+compound|Show me an electric fan with a timer under INR 2300.
+compound|A white lamp with an adjustable stand please.
+compound|I need a wooden desk up to 110 cm wide without shelves.
+color|Find me a teal bath mat.
+material|Show me a wool blanket made without acrylic.
+quantity|I need a pair of stainless steel tongs.
+exclusion|Show me face powder without glitter.
+boundary|Get a portable scanner below ₹6,900.
+compound|Find a red tool box with a lock.
+color|Can you find a brown belt with a brass buckle?
+material|I want a wooden photo stand.
+quantity|Find a set of ten blue balloons.
+boundary|Show me an office chair under INR 6400.

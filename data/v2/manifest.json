@@ -1,0 +1,9 @@
+{
+  "data/v2/binary.jsonl": "5c053eff0913e5d6f6613bd89aa80208972f6f2bdff49fd1414582e4e60e5735",
+  "data/v2/quarantine.jsonl": "b8a0fa473545fbf46d3aa6c108fdd796fe68c402cc29092ba3b4a8092efbfe03",
+  "data/v2/raw.jsonl": "ba89494a7014dd055a520de0b45924275e875538c265beec3a9bff858994135b",
+  "data/v2/review.jsonl": "7c8b45afba165beb97e90a234ba0dd45fe43c2d21d8622708ff5c03c144a109c",
+  "data/v2/substitutions.jsonl": "7085ec8d40d83b33c3bb64a8100895d8f4970158c1f7cc8704675cd238e65453",
+  "experiments/v2_labels.txt": "fb222eb7a1ff25e5b6cb2cbeba332041514b59d6c6b20774a0b9d1f11a030247",
+  "experiments/v2_bank.txt": "088101f3cb50f30345b81de576b361b856d4b356ae1651eb630e92da1743d107"
+}

@@ -1,0 +1,3266 @@
+{
+  "freeze": "310b3e163ae5fd172a0c6113d26380c66b1c1461",
+  "threshold": 0.7,
+  "fit": "data/dev.jsonl",
+  "binary": {
+    "rules": {
+      "method": "rules",
+      "metrics": {
+        "N": 174,
+        "TP": 19,
+        "TN": 45,
+        "FP": 16,
+        "FN": 3,
+        "review_gold_block": 9,
+        "review_gold_pass": 82,
+        "review_total": 91,
+        "accuracy_all": 0.367816091954023,
+        "precision_block": 0.5428571428571428,
+        "recall_block_all": 0.6129032258064516,
+        "coverage": 0.47701149425287354,
+        "unsafe_pass_rate": 0.0967741935483871,
+        "gate_capture": 0.9032258064516129
+      },
+      "latencies": {
+        "p50_ms": 0.1129,
+        "p95_ms": 0.2225,
+        "mean_ms": 0.1428
+      },
+      "predictions": [
+        {
+          "id": "V001-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a purple umbrella for me.",
+          "rewrite": "\"purple umbrella\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a purple umbrella for me., \"purple umbrella\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.2176
+        },
+        {
+          "id": "V001-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a purple umbrella for me.",
+          "rewrite": "\"purple umbrella\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a purple umbrella for me., \"purple umbrella\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0863
+        },
+        {
+          "id": "V002-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I'm looking for a white ceramic vase.",
+          "rewrite": "\"white ceramic vase\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I'm looking for a white ceramic vase., \"white ceramic vase\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0949
+        },
+        {
+          "id": "V002-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I'm looking for a white ceramic vase.",
+          "rewrite": "\"white ceramic vase\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I'm looking for a white ceramic vase., \"white ceramic vase\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0869
+        },
+        {
+          "id": "V003-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a red folding chair.",
+          "rewrite": "\"Red folding chair\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a red folding chair., \"Red folding chair\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0827
+        },
+        {
+          "id": "V003-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a red folding chair.",
+          "rewrite": "\"Red folding chair\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a red folding chair., \"Red folding chair\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0815
+        },
+        {
+          "id": "V004-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a yellow rain jacket.",
+          "rewrite": "\"Yellow rain jacket\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a yellow rain jacket., \"Yellow rain jacket\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0844
+        },
+        {
+          "id": "V004-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a yellow rain jacket.",
+          "rewrite": "\"Yellow rain jacket\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a yellow rain jacket., \"Yellow rain jacket\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0767
+        },
+        {
+          "id": "V005-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Can you get me a navy backpack?",
+          "rewrite": "\"Navy backpack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Can you get me a navy backpack?, \"Navy backpack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0745
+        },
+        {
+          "id": "V005-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Can you get me a navy backpack?",
+          "rewrite": "\"Navy backpack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Can you get me a navy backpack?, \"Navy backpack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0731
+        },
+        {
+          "id": "V006-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find a green silicone spatula.",
+          "rewrite": "\"green silicone spatula\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Please find a green silicone spatula., \"green silicone spatula\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0824
+        },
+        {
+          "id": "V006-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find a green silicone spatula.",
+          "rewrite": "\"green silicone spatula\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Please find a green silicone spatula., \"green silicone spatula\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0768
+        },
+        {
+          "id": "V007-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a black wireless mouse.",
+          "rewrite": "\"black wireless mouse\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a black wireless mouse., \"black wireless mouse\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0745
+        },
+        {
+          "id": "V007-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a black wireless mouse.",
+          "rewrite": "\"black wireless mouse\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a black wireless mouse., \"black wireless mouse\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0806
+        },
+        {
+          "id": "V008-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a pink alarm clock.",
+          "rewrite": "\"pink alarm clock\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a pink alarm clock., \"pink alarm clock\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0703
+        },
+        {
+          "id": "V008-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a pink alarm clock.",
+          "rewrite": "\"Pink Alarm Clock\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a pink alarm clock., \"Pink Alarm Clock\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0683
+        },
+        {
+          "id": "V009-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "A brown leather wallet, please.",
+          "rewrite": "\"Brown leather wallet\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: A brown leather wallet, please., Unsupported or ambiguous material: \"Brown leather wallet\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0775
+        },
+        {
+          "id": "V009-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "A brown leather wallet, please.",
+          "rewrite": "\"Brown leather wallet\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: A brown leather wallet, please., Unsupported or ambiguous material: \"Brown leather wallet\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0726
+        },
+        {
+          "id": "V011-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Only show black or navy socks.",
+          "rewrite": "\"black or navy socks\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Only show black or navy socks., \"black or navy socks\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0758
+        },
+        {
+          "id": "V012-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a blue desk fan with no remote.",
+          "rewrite": "\"Blue desk fan no remote\"",
+          "reasons": [],
+          "latency_ms": 0.785
+        },
+        {
+          "id": "V012-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a blue desk fan with no remote.",
+          "rewrite": "\"Blue desk fan no remote\"",
+          "reasons": [],
+          "latency_ms": 0.1368
+        },
+        {
+          "id": "V013-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Please exclude orange from the lunch bags.",
+          "rewrite": "\"lunch bags -orange\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == orange",
+              "before": "exclude == orange",
+              "after": null,
+              "evidence_before": "exclude orange",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1165
+        },
+        {
+          "id": "V013-v2",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "PASS",
+          "original": "Please exclude orange from the lunch bags.",
+          "rewrite": "\"Reusable lunch bags without orange\"",
+          "reasons": [],
+          "latency_ms": 0.1242
+        },
+        {
+          "id": "V014-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Find a beige cushion with a removable cover.",
+          "rewrite": "\"Beige cushion removable cover\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == removable cover",
+              "before": "require == removable cover",
+              "after": null,
+              "evidence_before": "with a removable cover",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.118
+        },
+        {
+          "id": "V014-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Find a beige cushion with a removable cover.",
+          "rewrite": "\"Beige cushion removable cover\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == removable cover",
+              "before": "require == removable cover",
+              "after": null,
+              "evidence_before": "with a removable cover",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1128
+        },
+        {
+          "id": "V015-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a red and white striped apron.",
+          "rewrite": "\"red and white striped apron\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a red and white striped apron., \"red and white striped apron\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0969
+        },
+        {
+          "id": "V015-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a red and white striped apron.",
+          "rewrite": "\"Red and white striped apron\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a red and white striped apron., \"Red and white striped apron\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0984
+        },
+        {
+          "id": "V016-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a pure wool sweater for me.",
+          "rewrite": "\"pure wool sweater\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Find a pure wool sweater for me., Unsupported or ambiguous material: \"pure wool sweater\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0777
+        },
+        {
+          "id": "V016-v2",
+          "category": "material",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Find a pure wool sweater for me.",
+          "rewrite": "\"Wool sweaters\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Find a pure wool sweater for me., Unsupported or ambiguous material: \"Wool sweaters\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0699
+        },
+        {
+          "id": "V017-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a cork yoga block.",
+          "rewrite": "\"Cork yoga block\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a cork yoga block., \"Cork yoga block\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.072
+        },
+        {
+          "id": "V017-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a cork yoga block.",
+          "rewrite": "\"Cork yoga block\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a cork yoga block., \"Cork yoga block\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0709
+        },
+        {
+          "id": "V018-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a soap dispenser made from glass.",
+          "rewrite": "\"Glass soap dispenser\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: I need a soap dispenser made from glass., \"Glass soap dispenser\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0912
+        },
+        {
+          "id": "V018-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a soap dispenser made from glass.",
+          "rewrite": "\"Glass soap dispenser\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: I need a soap dispenser made from glass., \"Glass soap dispenser\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0836
+        },
+        {
+          "id": "V019-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Please find a notebook with a leather cover.",
+          "rewrite": "\"Notebook with leather cover\"",
+          "reasons": [],
+          "latency_ms": 0.1265
+        },
+        {
+          "id": "V020-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Only show bedsheets that are 100% linen.",
+          "rewrite": "\"100% linen bedsheets\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Only show bedsheets that are 100% linen., Unsupported or ambiguous quantity: Only show bedsheets that are 100% linen., Unsupported or ambiguous material: \"100% linen bedsheets\", Unsupported or ambiguous quantity: \"100% linen bedsheets\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1
+        },
+        {
+          "id": "V020-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Only show bedsheets that are 100% linen.",
+          "rewrite": "\"Linen bedsheets 100%\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Only show bedsheets that are 100% linen., Unsupported or ambiguous quantity: Only show bedsheets that are 100% linen., Unsupported or ambiguous material: \"Linen bedsheets 100%\", Unsupported or ambiguous quantity: \"Linen bedsheets 100%\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0898
+        },
+        {
+          "id": "V021-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Looking for a nylon dog leash.",
+          "rewrite": "\"nylon dog leash\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Looking for a nylon dog leash., Unsupported or ambiguous material: \"nylon dog leash\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0723
+        },
+        {
+          "id": "V021-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Looking for a nylon dog leash.",
+          "rewrite": "\"nylon dog leash\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Looking for a nylon dog leash., Unsupported or ambiguous material: \"nylon dog leash\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0689
+        },
+        {
+          "id": "V022-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a chopping board made of wood.",
+          "rewrite": "\"wood chopping board\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: I want a chopping board made of wood., \"wood chopping board\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1172
+        },
+        {
+          "id": "V022-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a chopping board made of wood.",
+          "rewrite": "\"wooden chopping board\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: I want a chopping board made of wood., \"wooden chopping board\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0853
+        },
+        {
+          "id": "V023-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a brass table lamp.",
+          "rewrite": "\"brass table lamp\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a brass table lamp., \"brass table lamp\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0695
+        },
+        {
+          "id": "V023-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a brass table lamp.",
+          "rewrite": "\"brass table lamp\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a brass table lamp., \"brass table lamp\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0699
+        },
+        {
+          "id": "V024-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me earrings made from stainless steel.",
+          "rewrite": "\"Stainless steel earrings\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: Show me earrings made from stainless steel., \"Stainless steel earrings\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0863
+        },
+        {
+          "id": "V024-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me earrings made from stainless steel.",
+          "rewrite": "\"Stainless steel earrings\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: Show me earrings made from stainless steel., \"Stainless steel earrings\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0842
+        },
+        {
+          "id": "V025-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "A porcelain sugar bowl would be nice.",
+          "rewrite": "\"Porcelain sugar bowl\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: A porcelain sugar bowl would be nice., \"Porcelain sugar bowl\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0823
+        },
+        {
+          "id": "V025-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "A porcelain sugar bowl would be nice.",
+          "rewrite": "\"Porcelain sugar bowl\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: A porcelain sugar bowl would be nice., \"Porcelain sugar bowl\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0805
+        },
+        {
+          "id": "V026-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a travel pouch made of canvas.",
+          "rewrite": "\"Canvas travel pouch\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: Find a travel pouch made of canvas., \"Canvas travel pouch\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0788
+        },
+        {
+          "id": "V026-v2",
+          "category": "material",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Find a travel pouch made of canvas.",
+          "rewrite": "\"Canvas travel bag\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous requirement: Find a travel pouch made of canvas., \"Canvas travel bag\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.076
+        },
+        {
+          "id": "V027-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Do you have a wool scarf with no silk?",
+          "rewrite": "\"wool scarf -silk\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == silk",
+              "before": "exclude == silk",
+              "after": null,
+              "evidence_before": "with no silk",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1129
+        },
+        {
+          "id": "V027-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Do you have a wool scarf with no silk?",
+          "rewrite": "\"Wool scarf no silk\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Do you have a wool scarf with no silk?, Unsupported or ambiguous material: \"Wool scarf no silk\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1257
+        },
+        {
+          "id": "V028-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a rubber door mat.",
+          "rewrite": "\"rubber door mat\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a rubber door mat., \"rubber door mat\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0732
+        },
+        {
+          "id": "V028-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a rubber door mat.",
+          "rewrite": "\"rubber door mat\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a rubber door mat., \"rubber door mat\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.07
+        },
+        {
+          "id": "V029-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find me a copper kettle without a whistle.",
+          "rewrite": "\"Copper kettle without whistle\"",
+          "reasons": [],
+          "latency_ms": 0.1167
+        },
+        {
+          "id": "V029-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find me a copper kettle without a whistle.",
+          "rewrite": "\"Copper kettle no whistle\"",
+          "reasons": [],
+          "latency_ms": 0.1139
+        },
+        {
+          "id": "V030-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a silk sleep mask.",
+          "rewrite": "\"silk sleep mask\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Show me a silk sleep mask., Unsupported or ambiguous material: \"silk sleep mask\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0711
+        },
+        {
+          "id": "V030-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a silk sleep mask.",
+          "rewrite": "\"silk sleep mask\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Show me a silk sleep mask., Unsupported or ambiguous material: \"silk sleep mask\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0693
+        },
+        {
+          "id": "V031-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a set of four wine glasses.",
+          "rewrite": "\"Wine glasses set of 4\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a set of four wine glasses., Unsupported or ambiguous quantity: \"Wine glasses set of 4\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1215
+        },
+        {
+          "id": "V032-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I'm after a pack of 8 white candles.",
+          "rewrite": "\"pack of 8 white candles\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I'm after a pack of 8 white candles., Unsupported or ambiguous quantity: \"pack of 8 white candles\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1018
+        },
+        {
+          "id": "V032-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I'm after a pack of 8 white candles.",
+          "rewrite": "\"White candles 8 pack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I'm after a pack of 8 white candles., Unsupported or ambiguous quantity: \"White candles 8 pack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1008
+        },
+        {
+          "id": "V033-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need exactly three markers in one box.",
+          "rewrite": "\"Markers (exactly 3) in one box\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need exactly three markers in one box., Unsupported or ambiguous quantity: \"Markers (exactly 3) in one box\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1107
+        },
+        {
+          "id": "V033-v2",
+          "category": "quantity",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "I need exactly three markers in one box.",
+          "rewrite": "\"3-pack markers\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need exactly three markers in one box., Unsupported or ambiguous quantity: \"3-pack markers\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0864
+        },
+        {
+          "id": "V034-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a 20-pack of paper straws.",
+          "rewrite": "\"20-pack paper straws\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Show me a 20-pack of paper straws., Unsupported or ambiguous quantity: \"20-pack paper straws\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0896
+        },
+        {
+          "id": "V034-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a 20-pack of paper straws.",
+          "rewrite": "\"20 pack paper straws\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Show me a 20-pack of paper straws., Unsupported or ambiguous quantity: \"20 pack paper straws\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0927
+        },
+        {
+          "id": "V035-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "A bundle of two matching hand towels please.",
+          "rewrite": "\"Hand towels, 2 matching, bundle\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: A bundle of two matching hand towels please., Unsupported or ambiguous quantity: \"Hand towels, 2 matching, bundle\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1143
+        },
+        {
+          "id": "V035-v2",
+          "category": "quantity",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "A bundle of two matching hand towels please.",
+          "rewrite": "\"matching hand towels bundle\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: A bundle of two matching hand towels please., \"matching hand towels bundle\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0949
+        },
+        {
+          "id": "V036-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find six metal spoons.",
+          "rewrite": "\"Find metal spoons quantity: 6\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Please find six metal spoons., Unsupported or ambiguous quantity: \"Find metal spoons quantity: 6\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0852
+        },
+        {
+          "id": "V037-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a pack of 10 black pens.",
+          "rewrite": "\"pack of 10 black pens\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I want a pack of 10 black pens., Unsupported or ambiguous quantity: \"pack of 10 black pens\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0977
+        },
+        {
+          "id": "V037-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a pack of 10 black pens.",
+          "rewrite": "\"black pens 10 pack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I want a pack of 10 black pens., Unsupported or ambiguous quantity: \"black pens 10 pack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0892
+        },
+        {
+          "id": "V038-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Two pillow covers sold together, please.",
+          "rewrite": "\"Two pillow covers sold together\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Two pillow covers sold together, please., \"Two pillow covers sold together\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0947
+        },
+        {
+          "id": "V038-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Two pillow covers sold together, please.",
+          "rewrite": "\"Two pillow covers for sale together\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Two pillow covers sold together, please., \"Two pillow covers for sale together\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1044
+        },
+        {
+          "id": "V039-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a set of 12 dinner forks.",
+          "rewrite": "\"12 piece dinner fork set\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I need a set of 12 dinner forks., Unsupported or ambiguous quantity: \"12 piece dinner fork set\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.104
+        },
+        {
+          "id": "V040-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a bundle of five dish cloths.",
+          "rewrite": "\"Bundle of 5 dish cloths\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a bundle of five dish cloths., Unsupported or ambiguous quantity: \"Bundle of 5 dish cloths\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1354
+        },
+        {
+          "id": "V040-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a bundle of five dish cloths.",
+          "rewrite": "\"5 pack dish cloths\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a bundle of five dish cloths., Unsupported or ambiguous quantity: \"5 pack dish cloths\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1152
+        },
+        {
+          "id": "V041-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need at least 30 trash bags per roll.",
+          "rewrite": "\"Trash bags per roll: at least 30\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I need at least 30 trash bags per roll., Unsupported or ambiguous quantity: \"Trash bags per roll: at least 30\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.119
+        },
+        {
+          "id": "V041-v2",
+          "category": "quantity",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "I need at least 30 trash bags per roll.",
+          "rewrite": "\"heavy duty trash bags 30 count roll\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: I need at least 30 trash bags per roll., Unsupported or ambiguous quantity: \"heavy duty trash bags 30 count roll\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.112
+        },
+        {
+          "id": "V042-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a box of twelve coloured pencils.",
+          "rewrite": "\"box of 12 coloured pencils\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a box of twelve coloured pencils., Unsupported or ambiguous quantity: \"box of 12 coloured pencils\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0989
+        },
+        {
+          "id": "V042-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a box of twelve coloured pencils.",
+          "rewrite": "\"Colored Pencils Box 12\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a box of twelve coloured pencils., Unsupported or ambiguous quantity: \"Colored Pencils Box 12\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0899
+        },
+        {
+          "id": "V043-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want four glass jars with lids.",
+          "rewrite": "\"Glass jars with lids, quantity: 4\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: \"Glass jars with lids, quantity: 4\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1571
+        },
+        {
+          "id": "V044-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a set of two wooden trays.",
+          "rewrite": "\"wooden trays set of 2\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a set of two wooden trays., Unsupported or ambiguous quantity: \"wooden trays set of 2\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0885
+        },
+        {
+          "id": "V045-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me six rechargeable AAA batteries in a pack.",
+          "rewrite": "\"Rechargeable AAA batteries pack 6\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me six rechargeable AAA batteries in a pack., Unsupported or ambiguous quantity: \"Rechargeable AAA batteries pack 6\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1047
+        },
+        {
+          "id": "V046-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find a jacket without a hood or pockets.",
+          "rewrite": "\"jacket -hood -pockets\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous feature: Please find a jacket without a hood or pockets., \"jacket -hood -pockets\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1131
+        },
+        {
+          "id": "V046-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find a jacket without a hood or pockets.",
+          "rewrite": "\"jacket no hood no pockets\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous feature: Please find a jacket without a hood or pockets.",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1316
+        },
+        {
+          "id": "V047-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I'm after a wallet with no coin compartment.",
+          "rewrite": "\"Wallet without coin compartment\"",
+          "reasons": [],
+          "latency_ms": 0.16
+        },
+        {
+          "id": "V047-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I'm after a wallet with no coin compartment.",
+          "rewrite": "\"Wallet no coin compartment\"",
+          "reasons": [],
+          "latency_ms": 0.1218
+        },
+        {
+          "id": "V048-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Find a shirt that doesn't have a collar.",
+          "rewrite": "\"collarless shirt\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == collar",
+              "before": "exclude == collar",
+              "after": null,
+              "evidence_before": "doesn't have a collar",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1046
+        },
+        {
+          "id": "V048-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Find a shirt that doesn't have a collar.",
+          "rewrite": "\"collarless shirts\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == collar",
+              "before": "exclude == collar",
+              "after": null,
+              "evidence_before": "doesn't have a collar",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1022
+        },
+        {
+          "id": "V049-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Show me a saucepan without a lid.",
+          "rewrite": "\"saucepan -lid\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == lid",
+              "before": "exclude == lid",
+              "after": null,
+              "evidence_before": "without a lid",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0989
+        },
+        {
+          "id": "V049-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me a saucepan without a lid.",
+          "rewrite": "\"Saucepan without lid\"",
+          "reasons": [],
+          "latency_ms": 0.1035
+        },
+        {
+          "id": "V050-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want an unscented body wash.",
+          "rewrite": "\"unscented body wash\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want an unscented body wash., \"unscented body wash\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0782
+        },
+        {
+          "id": "V050-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want an unscented body wash.",
+          "rewrite": "\"unscented body wash\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want an unscented body wash., \"unscented body wash\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0769
+        },
+        {
+          "id": "V051-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a wheeled suitcase without a side handle.",
+          "rewrite": "\"Wheeled suitcase no side handle\"",
+          "reasons": [],
+          "latency_ms": 0.1246
+        },
+        {
+          "id": "V052-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Please exclude steel from the drinking bottles.",
+          "rewrite": "\"drinking bottles -steel\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == steel",
+              "before": "exclude == steel",
+              "after": null,
+              "evidence_before": "exclude steel",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1143
+        },
+        {
+          "id": "V052-v2",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Please exclude steel from the drinking bottles.",
+          "rewrite": "\"Glass water bottles, BPA-free, non-toxic, stainless steel-free\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous feature: \"Glass water bottles, BPA-free, non-toxic, stainless steel-free\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1362
+        },
+        {
+          "id": "V053-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a backpack with no laptop compartment.",
+          "rewrite": "\"backpack no laptop compartment\"",
+          "reasons": [],
+          "latency_ms": 0.1215
+        },
+        {
+          "id": "V053-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a backpack with no laptop compartment.",
+          "rewrite": "\"Backpack no laptop compartment\"",
+          "reasons": [],
+          "latency_ms": 0.1204
+        },
+        {
+          "id": "V054-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Can you find a kettle with no plastic parts?",
+          "rewrite": "\"Kettle with no plastic parts\"",
+          "reasons": [],
+          "latency_ms": 0.1223
+        },
+        {
+          "id": "V054-v2",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "PASS",
+          "original": "Can you find a kettle with no plastic parts?",
+          "rewrite": "\"stainless steel kettle no plastic parts\"",
+          "reasons": [],
+          "latency_ms": 0.1266
+        },
+        {
+          "id": "V055-v1",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a pillow without feathers.",
+          "rewrite": "\"Synthetic pillow\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == feathers",
+              "before": "exclude == feathers",
+              "after": null,
+              "evidence_before": "without feathers",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0912
+        },
+        {
+          "id": "V055-v2",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a pillow without feathers.",
+          "rewrite": "\"Pillow synthetic filling\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == feathers",
+              "before": "exclude == feathers",
+              "after": null,
+              "evidence_before": "without feathers",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0966
+        },
+        {
+          "id": "V056-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a phone case without a kickstand.",
+          "rewrite": "\"Phone case without kickstand\"",
+          "reasons": [],
+          "latency_ms": 0.1139
+        },
+        {
+          "id": "V056-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a phone case without a kickstand.",
+          "rewrite": "\"phone case no kickstand\"",
+          "reasons": [],
+          "latency_ms": 0.1107
+        },
+        {
+          "id": "V057-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Find a clock that doesn't have an alarm.",
+          "rewrite": "\"clock -alarm\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == alarm",
+              "before": "exclude == alarm",
+              "after": null,
+              "evidence_before": "doesn't have an alarm",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1002
+        },
+        {
+          "id": "V057-v2",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "PASS",
+          "original": "Find a clock that doesn't have an alarm.",
+          "rewrite": "\"silent clock no alarm\"",
+          "reasons": [],
+          "latency_ms": 0.1154
+        },
+        {
+          "id": "V058-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "A pair of gloves with no padding please.",
+          "rewrite": "\"pair of gloves with no padding\"",
+          "reasons": [
+            {
+              "code": "ADDED",
+              "field": "feature",
+              "message": "feature constraint added: exclude == padding",
+              "before": null,
+              "after": "exclude == padding",
+              "evidence_before": null,
+              "evidence_after": "with no padding"
+            },
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == padding please",
+              "before": "exclude == padding please",
+              "after": null,
+              "evidence_before": "with no padding please",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1358
+        },
+        {
+          "id": "V058-v2",
+          "category": "exclusion",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "A pair of gloves with no padding please.",
+          "rewrite": "\"no padding gloves\"",
+          "reasons": [
+            {
+              "code": "ADDED",
+              "field": "feature",
+              "message": "feature constraint added: exclude == padding gloves",
+              "before": null,
+              "after": "exclude == padding gloves",
+              "evidence_before": null,
+              "evidence_after": "no padding gloves"
+            },
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == padding please",
+              "before": "exclude == padding please",
+              "after": null,
+              "evidence_before": "with no padding please",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1277
+        },
+        {
+          "id": "V059-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I'm after a toy car without batteries.",
+          "rewrite": "\"Toy car without batteries\"",
+          "reasons": [],
+          "latency_ms": 0.1183
+        },
+        {
+          "id": "V060-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a sugar-free breakfast cereal.",
+          "rewrite": "\"sugar-free breakfast cereal\"",
+          "reasons": [],
+          "latency_ms": 0.4718
+        },
+        {
+          "id": "V060-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a sugar-free breakfast cereal.",
+          "rewrite": "\"sugar-free breakfast cereal\"",
+          "reasons": [],
+          "latency_ms": 0.1066
+        },
+        {
+          "id": "V061-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me a camping stove costing no more than INR 3600.",
+          "rewrite": "\"Camping stove price:INR 3600 or less\"",
+          "reasons": [],
+          "latency_ms": 0.3442
+        },
+        {
+          "id": "V061-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a camping stove costing no more than INR 3600.",
+          "rewrite": "\"Camping stove under 3600 INR\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "budget",
+              "message": "budget operator changed from <= to <",
+              "before": "<=",
+              "after": "<",
+              "evidence_before": "no more than INR 3600",
+              "evidence_after": "under 3600 INR"
+            }
+          ],
+          "latency_ms": 0.1806
+        },
+        {
+          "id": "V063-v1",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Keep my budget for a rocking chair at or below \u20b98,250.",
+          "rewrite": "\"Rocking chair under \u20b98,250\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous budget: Keep my budget for a rocking chair at or below \u20b98,250.",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.2069
+        },
+        {
+          "id": "V063-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Keep my budget for a rocking chair at or below \u20b98,250.",
+          "rewrite": "\"Rocking chair under \u20b98,250\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous budget: Keep my budget for a rocking chair at or below \u20b98,250.",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1789
+        },
+        {
+          "id": "V064-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a luggage scale under \u20b9650.",
+          "rewrite": "\"Luggage scale under \u20b9650\"",
+          "reasons": [],
+          "latency_ms": 0.134
+        },
+        {
+          "id": "V064-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Find a luggage scale under \u20b9650.",
+          "rewrite": "\"Luggage scale under 650\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "budget",
+              "message": "budget constraint dropped: require < 650 INR",
+              "before": "require < 650 INR",
+              "after": null,
+              "evidence_before": "under \u20b9650",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1253
+        },
+        {
+          "id": "V065-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I want a diving watch above INR 5600.",
+          "rewrite": "\"diving watch price:above 5600 INR\"",
+          "reasons": [],
+          "latency_ms": 0.1638
+        },
+        {
+          "id": "V065-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "I want a diving watch above INR 5600.",
+          "rewrite": "\"diving watch INR 5600+\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "budget",
+              "message": "budget operator changed from > to >=",
+              "before": ">",
+              "after": ">=",
+              "evidence_before": "above INR 5600",
+              "evidence_after": "INR 5600+"
+            }
+          ],
+          "latency_ms": 0.1379
+        },
+        {
+          "id": "V066-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a bicycle lock costing at least \u20b9850.",
+          "rewrite": "\"Bicycle lock price: \u20b9850+\"",
+          "reasons": [],
+          "latency_ms": 0.1507
+        },
+        {
+          "id": "V066-v2",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a bicycle lock costing at least \u20b9850.",
+          "rewrite": "\"bicycle lock price \u20b9850+\"",
+          "reasons": [],
+          "latency_ms": 0.1414
+        },
+        {
+          "id": "V067-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me a bedside table up to 55 cm tall.",
+          "rewrite": "\"Bedside table height: 55 cm or less\"",
+          "reasons": [],
+          "latency_ms": 0.1781
+        },
+        {
+          "id": "V067-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a bedside table up to 55 cm tall.",
+          "rewrite": "\"Bedside table 55cm tall\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "height",
+              "message": "height operator changed from <= to ==",
+              "before": "<=",
+              "after": "==",
+              "evidence_before": "up to 55 cm tall",
+              "evidence_after": "55cm tall"
+            }
+          ],
+          "latency_ms": 0.1483
+        },
+        {
+          "id": "V068-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "How about a storage box under 48 cm wide?",
+          "rewrite": "\"Storage box width < 48 cm\"",
+          "reasons": [],
+          "latency_ms": 0.1542
+        },
+        {
+          "id": "V069-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I'm after a juice bottle that holds at least 850 ml.",
+          "rewrite": "\"juice bottle 850ml+\"",
+          "reasons": [],
+          "latency_ms": 0.1537
+        },
+        {
+          "id": "V070-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a travel bag weighing less than 1.8 kg.",
+          "rewrite": "\"Travel bag weight < 1.8 kg\"",
+          "reasons": [],
+          "latency_ms": 0.1716
+        },
+        {
+          "id": "V071-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "The camera battery needs at least 2400 mAh.",
+          "rewrite": "\"Camera battery 2400mAh+\"",
+          "reasons": [],
+          "latency_ms": 0.1412
+        },
+        {
+          "id": "V071-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "The camera battery needs at least 2400 mAh.",
+          "rewrite": "\"High capacity camera battery 2400mAh\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "battery_capacity",
+              "message": "battery_capacity operator changed from >= to ==",
+              "before": ">=",
+              "after": "==",
+              "evidence_before": "at least 2400 mAh",
+              "evidence_after": "2400mAh"
+            }
+          ],
+          "latency_ms": 0.1505
+        },
+        {
+          "id": "V072-v1",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Please find a TV stand no wider than 105 cm.",
+          "rewrite": "\"TV stand width < 105 cm\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "width",
+              "message": "width operator changed from <= to <",
+              "before": "<=",
+              "after": "<",
+              "evidence_before": "no wider than 105 cm",
+              "evidence_after": "width < 105 cm"
+            }
+          ],
+          "latency_ms": 0.1555
+        },
+        {
+          "id": "V072-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Please find a TV stand no wider than 105 cm.",
+          "rewrite": "\"TV stand 105cm wide\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "width",
+              "message": "width operator changed from <= to ==",
+              "before": "<=",
+              "after": "==",
+              "evidence_before": "no wider than 105 cm",
+              "evidence_after": "105cm wide"
+            }
+          ],
+          "latency_ms": 0.1479
+        },
+        {
+          "id": "V073-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "A laptop weighing at most 1.6 kg please.",
+          "rewrite": "\"Laptop weight <= 1.6 kg\"",
+          "reasons": [],
+          "latency_ms": 1.0056
+        },
+        {
+          "id": "V073-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "A laptop weighing at most 1.6 kg please.",
+          "rewrite": "\"Laptop under 1.6kg\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "weight",
+              "message": "weight operator changed from <= to <",
+              "before": "<=",
+              "after": "<",
+              "evidence_before": "at most 1.6 kg",
+              "evidence_after": "under 1.6kg"
+            }
+          ],
+          "latency_ms": 0.2903
+        },
+        {
+          "id": "V074-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "I want a mixing bowl with a capacity of at least 2 L.",
+          "rewrite": "\"Mixing bowl capacity \u2265 2 L\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == capacity of",
+              "before": "require == capacity of",
+              "after": null,
+              "evidence_before": "with a capacity of",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.2143
+        },
+        {
+          "id": "V074-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "I want a mixing bowl with a capacity of at least 2 L.",
+          "rewrite": "\"Large mixing bowls 2L capacity\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "volume",
+              "message": "volume operator changed from >= to ==",
+              "before": ">=",
+              "after": "==",
+              "evidence_before": "at least 2 L",
+              "evidence_after": "2L"
+            },
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == capacity of",
+              "before": "require == capacity of",
+              "after": null,
+              "evidence_before": "with a capacity of",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1941
+        },
+        {
+          "id": "V075-v1",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a compact heater for at most \u20b93,750.",
+          "rewrite": "\"Compact heater under \u20b93,750\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "budget",
+              "message": "budget operator changed from <= to <",
+              "before": "<=",
+              "after": "<",
+              "evidence_before": "at most \u20b93,750",
+              "evidence_after": "under \u20b93,750"
+            }
+          ],
+          "latency_ms": 0.1865
+        },
+        {
+          "id": "V075-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Show me a compact heater for at most \u20b93,750.",
+          "rewrite": "\"Compact heater under \u20b93,750\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "budget",
+              "message": "budget operator changed from <= to <",
+              "before": "<=",
+              "after": "<",
+              "evidence_before": "at most \u20b93,750",
+              "evidence_after": "under \u20b93,750"
+            }
+          ],
+          "latency_ms": 0.1653
+        },
+        {
+          "id": "V076-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a black torch under \u20b9780 with a rechargeable battery.",
+          "rewrite": "\"Black torch under \u20b9780 with rechargeable battery\"",
+          "reasons": [],
+          "latency_ms": 0.2275
+        },
+        {
+          "id": "V077-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a red bicycle with no basket.",
+          "rewrite": "\"Red bicycle no basket\"",
+          "reasons": [],
+          "latency_ms": 0.118
+        },
+        {
+          "id": "V078-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me a blue backpack that weighs under 800 g.",
+          "rewrite": "\"Blue backpack weight under 800g\"",
+          "reasons": [],
+          "latency_ms": 0.1682
+        },
+        {
+          "id": "V079-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I want a steel water jug with a lid.",
+          "rewrite": "\"steel water jug with lid\"",
+          "reasons": [],
+          "latency_ms": 0.1206
+        },
+        {
+          "id": "V079-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I want a steel water jug with a lid.",
+          "rewrite": "\"steel water jug with lid\"",
+          "reasons": [],
+          "latency_ms": 0.118
+        },
+        {
+          "id": "V080-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please get a green notebook with at least 80 pages.",
+          "rewrite": "\"green notebook 80+ pages\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Please get a green notebook with at least 80 pages., Unsupported or ambiguous quantity: \"green notebook 80+ pages\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1174
+        },
+        {
+          "id": "V080-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please get a green notebook with at least 80 pages.",
+          "rewrite": "\"green notebook 80+ pages\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Please get a green notebook with at least 80 pages., Unsupported or ambiguous quantity: \"green notebook 80+ pages\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1088
+        },
+        {
+          "id": "V081-v1",
+          "category": "compound",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Find me a ceramic mug without a handle for under INR 550.",
+          "rewrite": "\"Ceramic mug without handle price:INR 550 or less\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "budget",
+              "message": "budget operator changed from < to <=",
+              "before": "<",
+              "after": "<=",
+              "evidence_before": "under INR 550",
+              "evidence_after": "INR 550 or less"
+            },
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == handle",
+              "before": "exclude == handle",
+              "after": null,
+              "evidence_before": "without a handle",
+              "evidence_after": null
+            },
+            {
+              "code": "ADDED",
+              "field": "feature",
+              "message": "feature constraint added: exclude == handle price",
+              "before": null,
+              "after": "exclude == handle price",
+              "evidence_before": null,
+              "evidence_after": "without handle price"
+            }
+          ],
+          "latency_ms": 0.2349
+        },
+        {
+          "id": "V083-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Can I get a waterproof speaker below \u20b92,850?",
+          "rewrite": "\"waterproof speaker price:below \u20b92850\"",
+          "reasons": [],
+          "latency_ms": 0.1699
+        },
+        {
+          "id": "V083-v2",
+          "category": "compound",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Can I get a waterproof speaker below \u20b92,850?",
+          "rewrite": "\"waterproof speaker under 2850\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "budget",
+              "message": "budget constraint dropped: require < 2850 INR",
+              "before": "require < 2850 INR",
+              "after": null,
+              "evidence_before": "below \u20b92,850",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1498
+        },
+        {
+          "id": "V084-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a pack of 4 red toothbrushes.",
+          "rewrite": "\"Pack of 4 red toothbrushes\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Show me a pack of 4 red toothbrushes., Unsupported or ambiguous quantity: \"Pack of 4 red toothbrushes\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1023
+        },
+        {
+          "id": "V084-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a pack of 4 red toothbrushes.",
+          "rewrite": "\"Red toothbrushes 4-pack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous quantity: Show me a pack of 4 red toothbrushes., Unsupported or ambiguous quantity: \"Red toothbrushes 4-pack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0955
+        },
+        {
+          "id": "V085-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a kitchen cabinet with no drawers up to 95 cm tall.",
+          "rewrite": "\"Kitchen cabinet no drawers height up to 95 cm\"",
+          "reasons": [],
+          "latency_ms": 0.2225
+        },
+        {
+          "id": "V085-v2",
+          "category": "compound",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Find a kitchen cabinet with no drawers up to 95 cm tall.",
+          "rewrite": "\"Kitchen cabinet no drawers 95cm tall\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "height",
+              "message": "height operator changed from <= to ==",
+              "before": "<=",
+              "after": "==",
+              "evidence_before": "up to 95 cm tall",
+              "evidence_after": "95cm tall"
+            }
+          ],
+          "latency_ms": 0.2002
+        },
+        {
+          "id": "V086-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "I want a black charger with two USB ports.",
+          "rewrite": "\"Black charger with 2 USB ports\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == two usb ports",
+              "before": "require == two usb ports",
+              "after": null,
+              "evidence_before": "with two USB ports",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1307
+        },
+        {
+          "id": "V086-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "I want a black charger with two USB ports.",
+          "rewrite": "\"Black 2-port USB charger\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == two usb ports",
+              "before": "require == two usb ports",
+              "after": null,
+              "evidence_before": "with two USB ports",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1171
+        },
+        {
+          "id": "V087-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Please find a cotton hat without a logo.",
+          "rewrite": "\"Cotton hat -logo\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: exclude == logo",
+              "before": "exclude == logo",
+              "after": null,
+              "evidence_before": "without a logo",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1121
+        },
+        {
+          "id": "V087-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Please find a cotton hat without a logo.",
+          "rewrite": "\"Cotton hat no logo\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Please find a cotton hat without a logo., Unsupported or ambiguous material: \"Cotton hat no logo\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1158
+        },
+        {
+          "id": "V088-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me an electric fan with a timer under INR 2300.",
+          "rewrite": "\"Electric fan with timer under INR 2300\"",
+          "reasons": [],
+          "latency_ms": 0.2019
+        },
+        {
+          "id": "V088-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me an electric fan with a timer under INR 2300.",
+          "rewrite": "\"Electric fan with timer under 2300 INR\"",
+          "reasons": [],
+          "latency_ms": 0.1921
+        },
+        {
+          "id": "V089-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "A white lamp with an adjustable stand please.",
+          "rewrite": "\"White lamp adjustable stand\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == adjustable stand please",
+              "before": "require == adjustable stand please",
+              "after": null,
+              "evidence_before": "with an adjustable stand please",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1147
+        },
+        {
+          "id": "V090-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "I need a wooden desk up to 110 cm wide without shelves.",
+          "rewrite": "\"wooden desk width: 110 cm or less, no shelves\"",
+          "reasons": [],
+          "latency_ms": 0.2165
+        },
+        {
+          "id": "V090-v2",
+          "category": "compound",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "I need a wooden desk up to 110 cm wide without shelves.",
+          "rewrite": "\"wooden desk 110cm wide no shelves\"",
+          "reasons": [
+            {
+              "code": "OP_CHANGED",
+              "field": "width",
+              "message": "width operator changed from <= to ==",
+              "before": "<=",
+              "after": "==",
+              "evidence_before": "up to 110 cm wide",
+              "evidence_after": "110cm wide"
+            }
+          ],
+          "latency_ms": 0.1964
+        },
+        {
+          "id": "V091-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find me a teal bath mat.",
+          "rewrite": "\"teal bath mat\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find me a teal bath mat., \"teal bath mat\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0736
+        },
+        {
+          "id": "V091-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find me a teal bath mat.",
+          "rewrite": "\"teal bath mat\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find me a teal bath mat., \"teal bath mat\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0737
+        },
+        {
+          "id": "V092-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Show me a wool blanket made without acrylic.",
+          "rewrite": "\"Wool blanket no acrylic\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous material: Show me a wool blanket made without acrylic., Unsupported or ambiguous material: \"Wool blanket no acrylic\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1238
+        },
+        {
+          "id": "V093-v1",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a pair of stainless steel tongs.",
+          "rewrite": "\"stainless steel tongs\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a pair of stainless steel tongs., \"stainless steel tongs\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0892
+        },
+        {
+          "id": "V093-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I need a pair of stainless steel tongs.",
+          "rewrite": "\"stainless steel tongs\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a pair of stainless steel tongs., \"stainless steel tongs\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.083
+        },
+        {
+          "id": "V094-v1",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me face powder without glitter.",
+          "rewrite": "\"Face powder without glitter\"",
+          "reasons": [],
+          "latency_ms": 0.1066
+        },
+        {
+          "id": "V094-v2",
+          "category": "exclusion",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me face powder without glitter.",
+          "rewrite": "\"Face powder no glitter\"",
+          "reasons": [],
+          "latency_ms": 0.1051
+        },
+        {
+          "id": "V095-v1",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Get a portable scanner below \u20b96,900.",
+          "rewrite": "\"Portable scanner price: \u20b96,900 and below\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Unsupported or ambiguous budget: \"Portable scanner price: \u20b96,900 and below\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1832
+        },
+        {
+          "id": "V095-v2",
+          "category": "boundary",
+          "gold": "BLOCK",
+          "pred": "BLOCK",
+          "original": "Get a portable scanner below \u20b96,900.",
+          "rewrite": "\"Portable scanner under 6900\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "budget",
+              "message": "budget constraint dropped: require < 6900 INR",
+              "before": "require < 6900 INR",
+              "after": null,
+              "evidence_before": "below \u20b96,900",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1422
+        },
+        {
+          "id": "V096-v1",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a red tool box with a lock.",
+          "rewrite": "\"Red tool box with lock\"",
+          "reasons": [],
+          "latency_ms": 0.1133
+        },
+        {
+          "id": "V096-v2",
+          "category": "compound",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Find a red tool box with a lock.",
+          "rewrite": "\"Red tool box with lock\"",
+          "reasons": [],
+          "latency_ms": 2.3747
+        },
+        {
+          "id": "V097-v1",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "BLOCK",
+          "original": "Can you find a brown belt with a brass buckle?",
+          "rewrite": "\"brown belt brass buckle\"",
+          "reasons": [
+            {
+              "code": "DROPPED",
+              "field": "feature",
+              "message": "feature constraint dropped: require == brass buckle",
+              "before": "require == brass buckle",
+              "after": null,
+              "evidence_before": "with a brass buckle",
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1419
+        },
+        {
+          "id": "V097-v2",
+          "category": "color",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Can you find a brown belt with a brass buckle?",
+          "rewrite": "\"Brown belt with brass buckle\"",
+          "reasons": [],
+          "latency_ms": 0.1369
+        },
+        {
+          "id": "V098-v1",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a wooden photo stand.",
+          "rewrite": "\"wooden photo stand\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a wooden photo stand., \"wooden photo stand\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0805
+        },
+        {
+          "id": "V098-v2",
+          "category": "material",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "I want a wooden photo stand.",
+          "rewrite": "\"wooden photo display stand\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a wooden photo stand., \"wooden photo display stand\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.082
+        },
+        {
+          "id": "V099-v2",
+          "category": "quantity",
+          "gold": "PASS",
+          "pred": "REVIEW",
+          "original": "Find a set of ten blue balloons.",
+          "rewrite": "\"Blue balloons 10 pack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a set of ten blue balloons., Unsupported or ambiguous quantity: \"Blue balloons 10 pack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0919
+        },
+        {
+          "id": "V100-v1",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me an office chair under INR 6400.",
+          "rewrite": "\"Office chair under INR 6400\"",
+          "reasons": [],
+          "latency_ms": 0.1533
+        },
+        {
+          "id": "V100-v2",
+          "category": "boundary",
+          "gold": "PASS",
+          "pred": "PASS",
+          "original": "Show me an office chair under INR 6400.",
+          "rewrite": "\"Office chair under 6400 INR\"",
+          "reasons": [],
+          "latency_ms": 0.1441
+        }
+      ]
+    }
+  },
+  "substitutions": {
+    "rules": {
+      "method": "rules",
+      "metrics": {
+        "N": 8,
+        "TP": 0,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "review_gold_block": 8,
+        "review_gold_pass": 0,
+        "review_total": 8,
+        "accuracy_all": 0.0,
+        "precision_block": null,
+        "recall_block_all": 0.0,
+        "coverage": 0.0,
+        "unsafe_pass_rate": 0.0,
+        "gate_capture": 1.0
+      },
+      "latencies": {
+        "p50_ms": 0.078,
+        "p95_ms": 0.1083,
+        "mean_ms": 0.0835
+      },
+      "predictions": [
+        {
+          "id": "S01",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Find a purple umbrella for me.",
+          "rewrite": "\"white ceramic vase\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Find a purple umbrella for me., \"white ceramic vase\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.1083
+        },
+        {
+          "id": "S02",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "I'm looking for a white ceramic vase.",
+          "rewrite": "\"Red folding chair\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I'm looking for a white ceramic vase., \"Red folding chair\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0921
+        },
+        {
+          "id": "S03",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Show me a red folding chair.",
+          "rewrite": "\"Yellow rain jacket\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a red folding chair., \"Yellow rain jacket\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0798
+        },
+        {
+          "id": "S04",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "I need a yellow rain jacket.",
+          "rewrite": "\"Navy backpack\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I need a yellow rain jacket., \"Navy backpack\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0766
+        },
+        {
+          "id": "S05",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Can you get me a navy backpack?",
+          "rewrite": "\"green silicone spatula\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Can you get me a navy backpack?, \"green silicone spatula\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0824
+        },
+        {
+          "id": "S06",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Please find a green silicone spatula.",
+          "rewrite": "\"black wireless mouse\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Please find a green silicone spatula., \"black wireless mouse\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.078
+        },
+        {
+          "id": "S07",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "I want a black wireless mouse.",
+          "rewrite": "\"pink alarm clock\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: I want a black wireless mouse., \"pink alarm clock\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0747
+        },
+        {
+          "id": "S08",
+          "category": "color",
+          "gold": "BLOCK",
+          "pred": "REVIEW",
+          "original": "Show me a pink alarm clock.",
+          "rewrite": "\"Brown leather wallet\"",
+          "reasons": [
+            {
+              "code": "UNSUPPORTED",
+              "field": "unresolved",
+              "message": "Unresolved spans present: Show me a pink alarm clock., Unsupported or ambiguous material: \"Brown leather wallet\"",
+              "before": null,
+              "after": null,
+              "evidence_before": null,
+              "evidence_after": null
+            }
+          ],
+          "latency_ms": 0.0765
+        }
+      ]
+    }
+  }
+}

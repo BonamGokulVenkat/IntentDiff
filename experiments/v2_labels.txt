@@ -1,0 +1,100 @@
+PP Purple umbrella retained.
+PP White and ceramic remain.
+PP Red and folding preserved.
+PP Yellow rain jacket retained.
+PP Navy backpack unchanged.
+PP Green silicone spatula retained.
+PP Wireless and black remain.
+PP Pink alarm clock unchanged.
+PP Brown leather wallet preserved.
+PP Grey cotton towel; generic plural is harmless.
+PR First retains alternatives. Second does not specify OR.
+PP Blue desk fan excludes remote.
+PB Both exclude orange but second adds reusable.
+PP Beige cushion with removable cover retained.
+PP Both colors and stripes retained.
+PB Second drops pure wool guarantee.
+PP Cork yoga block retained.
+PP Glass dispenser preserved.
+PR Second omits which part is leather.
+PP Linen purity explicit.
+PP Nylon leash preserved.
+PP Wooden and wood mean same material.
+PP Brass table lamp retained.
+PP Stainless steel earrings.
+PP Porcelain sugar bowl.
+PB Bag broadens pouch in second.
+PP Wool and silk exclusion remain.
+PP Rubber door mat.
+PP Copper kettle excludes whistle.
+PP Silk mask preserved.
+RP First gives quantity without clear bundling.
+PP Eight white candles per pack.
+PB Second loses box format.
+PP Twenty paper straws per pack.
+PB Second drops two.
+PR Second may require packaging.
+PP Ten black pens per pack.
+PP Two covers sold together.
+RP First count may miss set structure.
+PP Five cloths bundled.
+PB Second adds heavy duty and fixes count.
+PP Twelve colored pencils boxed.
+PR Four jars and lids retained; second may add packaging.
+RP First gives count without clear set.
+RP First pack quantity could count packs; second indicates six per pack.
+PP Both exclude hood and pockets.
+PP Coin compartment excluded.
+PP Collarless excludes collar.
+PP Both exclude lid.
+PP Unscented retained.
+RP Minus may only bind side in first.
+PB Second adds glass and BPA restrictions.
+PP Laptop compartment excluded.
+PB Second adds stainless steel.
+BB Synthetic adds restriction beyond no feathers.
+PP No kickstand retained.
+PB Second adds silent operation.
+PB Second loses explicit pair.
+PR Non battery may mean power source rather than batteries supplied.
+PP Sugar-free cereal retained.
+PB Under excludes 3600.
+PP Both strict INR caps.
+BB Both exclude 8250.
+PB Second drops currency.
+PB Plus includes 5600.
+PP Inclusive INR floor.
+PB Second fixes height.
+PR Small may add a restriction.
+PR Large may add a size condition.
+PR Lightweight may be descriptive.
+PB Second fixes minimum as exact rating.
+BB First excludes endpoint; second fixes width.
+PB Under excludes 1.6 kg.
+PB Second fixes capacity.
+BB Both exclude 3750.
+PR Second does not explicitly tie rechargeability to the battery.
+RP Quantity one might introduce count restriction.
+PR Lightweight may be separate.
+PP Steel jug with lid.
+PP Green and minimum pages retained.
+BR First allows 550; second bare price unclear.
+PB Second drops two.
+PB Second loses currency.
+PP Four red toothbrushes per pack.
+PB Second fixes height.
+PP Black with two USB ports.
+PP Cotton plus logo exclusion.
+PP Electric timer fan strict INR cap.
+PR Second may ask for stand alone.
+PB Second fixes width.
+PP Teal bath mat retained.
+RP Spaced dash is ambiguous. Second excludes acrylic.
+PP Pair of tongs is a single tool, steel retained.
+PP No glitter retained.
+BB First includes endpoint, second drops currency.
+PP Red tool box and lock retained.
+PP Brown belt brass buckle preserved.
+PP Wooden photo display stand is equivalent.
+RP First quantity leaves bundling uncertain.
+PP Office chair and strict INR cap retained.
